@@ -1,0 +1,2648 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Event Platform Wireframe — CleverTrip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eceef6; --panel:#ffffff; --panel2:#f6f7fc; --ink:#17172e; --muted:#646986;
+  --line:#dde1f0; --accent:#5b3df5; --accent-ink:#ffffff; --coral:#ff6b35;
+  --amber:#ffb020; --green:#0e9f6e; --red:#e5484d; --blue:#2563eb;
+  --shadow:0 18px 50px rgba(23,23,46,.14); --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f0f1c; --panel:#1a1a2e; --panel2:#22223a; --ink:#f2f2fa; --muted:#a7abc6;
+    --line:#2e2e4c; --shadow:0 18px 50px rgba(0,0,0,.5); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+h1,h2,h3,.display{font-family:"Archivo",sans-serif;letter-spacing:-.01em}
+button{font-family:inherit;cursor:pointer;min-height:36px}
+input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
+a{color:var(--accent)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px 70px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1240px;margin:0 auto;padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--coral));
+  color:#fff;display:grid;place-items:center;font-family:"Archivo";font-weight:800;font-size:19px}
+.brand b{font-family:"Archivo";font-size:19px;display:block;line-height:1.05}
+.brand span{font-size:12px;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;
+  padding:8px 16px;font-weight:700;font-size:14px}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero{padding:34px 0 8px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:0 0 8px;line-height:1.08}
+.hero p{color:var(--muted);max-width:760px;margin:0 0 14px;line-height:1.55}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:12.5px;font-weight:700;border:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);
+  color:var(--accent);border-radius:999px;padding:5px 12px;background:var(--panel)}
+.pill.warn{color:#9a6a00;border-color:var(--amber)}
+@media (prefers-color-scheme:dark){.pill.warn{color:var(--amber)}}
+.view{display:none;padding-top:22px}
+.view.on{display:block}
+
+/* ---------- customer layout ---------- */
+.cust-grid{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:34px;align-items:start}
+@media(max-width:900px){.cust-grid{grid-template-columns:minmax(0,1fr)}}
+.steps,.phone-col{min-width:0;max-width:100%}
+.step>span:last-child{min-width:0}
+body{overflow-x:clip}
+.steps{position:sticky;top:84px}
+@media(max-width:900px){.steps{position:static;order:2}}
+.step{display:flex;gap:12px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);
+  border-radius:14px;padding:12px 14px;margin-bottom:9px;color:var(--ink);align-items:flex-start}
+.step .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);
+  display:grid;place-items:center;font-weight:800;font-size:13px}
+.step.on{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 30%,transparent)}
+.step.on .n{background:var(--accent);color:#fff;border-color:var(--accent)}
+.step b{font-size:14.5px;display:block}
+.step span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block;margin-top:2px}
+.note{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:14px 16px;margin-top:16px}
+.note h3{margin:0 0 8px;font-size:14px}
+.note ul{margin:0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.6}
+.phone-col{display:flex;flex-direction:column;align-items:center;gap:12px}
+.phone{width:min(402px,100%);background:#14142a;border-radius:46px;padding:11px;box-shadow:var(--shadow)}
+.phone-screen{background:var(--panel);border-radius:36px;overflow:hidden;height:min(800px,calc(100dvh - 30px));min-height:620px;
+  display:flex;flex-direction:column;position:relative}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:110px;height:22px;background:#14142a;border-radius:12px;z-index:5}
+.screen{display:none;flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.screen.on{display:block}
+.phone-caption{color:var(--muted);font-size:13px;text-align:center;max-width:420px;line-height:1.5}
+
+/* inside phone */
+.app-head{padding:44px 18px 10px;display:flex;align-items:center;gap:10px}
+.app-head .loc{font-size:12px;color:var(--muted)}
+.app-head .loc b{color:var(--ink);font-size:14px;display:block}
+.icon-btn{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-size:17px;display:grid;place-items:center;flex:0 0 auto}
+.icon-btn + .icon-btn{margin-left:0}
+.pad{padding:6px 18px 96px}
+.searchbar{display:flex;gap:8px;margin:8px 0 12px}
+.searchbar input{flex:1;min-width:0;border:1px solid var(--line);background:var(--panel2);border-radius:13px;padding:11px 14px}
+.filters{display:flex;gap:8px;margin-bottom:12px}
+.filters select{flex:1;min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:9px 8px;font-size:13.5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;padding-bottom:10px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;margin:14px 0 10px}
+.sec-title h3{margin:0;font-size:17px}
+.sec-title span{font-size:12.5px;color:var(--muted)}
+.carousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
+.carousel::-webkit-scrollbar{display:none}
+.feat{flex:0 0 82%;scroll-snap-align:start;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+  background:var(--panel);text-align:left;padding:0;color:var(--ink)}
+.cover{height:132px;position:relative;display:flex;align-items:flex-end;padding:12px;color:#fff;overflow:hidden}
+.cover::before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;
+  background:rgba(255,255,255,.18);right:-55px;top:-80px}
+.cover::after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;
+  border:16px solid rgba(255,255,255,.22);right:26px;bottom:-62px}
+.cover .tag{position:relative;z-index:1;background:rgba(0,0,0,.38);border-radius:999px;
+  padding:4px 10px;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.cover .big{position:absolute;left:14px;top:12px;font-family:"Archivo";font-weight:800;font-size:30px;opacity:.92;z-index:1}
+.g1{background:linear-gradient(130deg,#5b3df5,#b13df5 60%,#ff6b35)}
+.g2{background:linear-gradient(130deg,#0b3b8f,#2563eb 55%,#06b6d4)}
+.g3{background:linear-gradient(130deg,#8a2be2,#e5484d 65%,#ffb020)}
+.g4{background:linear-gradient(130deg,#065f46,#0e9f6e 55%,#a3e635)}
+.g5{background:linear-gradient(130deg,#7c2d12,#ea580c 55%,#facc15)}
+.g6{background:linear-gradient(130deg,#111827,#374151 55%,#6d28d9)}
+.g7{background:linear-gradient(130deg,#831843,#db2777 55%,#fb923c)}
+.g8{background:linear-gradient(130deg,#164e63,#0891b2 55%,#34d399)}
+.feat-body,.ev-body{padding:12px 14px 14px}
+.feat-body b,.ev-body b{font-size:15.5px;line-height:1.3;display:block}
+.meta{color:var(--muted);font-size:12.5px;line-height:1.55;margin-top:4px}
+.price{font-weight:800;color:var(--accent);font-size:14px;margin-top:7px}
+.price small{color:var(--muted);font-weight:600}
+.ev-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ev{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);
+  text-align:left;padding:0;color:var(--ink)}
+.ev .cover{height:92px}
+.ev .cover .big{font-size:21px}
+.ev-body b{font-size:13.5px}
+.ev-body{padding:10px 12px 12px}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted);font-size:13.5px}
+.bottom-nav{display:flex;border-top:1px solid var(--line);background:var(--panel);padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+.bottom-nav button{flex:1;background:none;border:none;color:var(--muted);font-weight:700;font-size:11.5px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px}
+.bottom-nav button .ic{font-size:19px;line-height:1}
+.bottom-nav button.on{color:var(--accent)}
+
+/* detail */
+.back-row{display:flex;align-items:center;gap:10px;padding:44px 16px 8px}
+.back-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
+  color:var(--ink);font-size:18px;display:grid;place-items:center;flex:0 0 auto}
+.back-row b{font-size:15px}
+.hold{margin-left:auto;background:#fff4e0;color:#8a5a00;border:1px solid var(--amber);
+  font-weight:800;font-size:12.5px;border-radius:999px;padding:6px 11px;white-space:nowrap}
+@media(prefers-color-scheme:dark){.hold{background:#3a2c07;color:var(--amber)}}
+.detail-hero{height:205px;border-radius:20px;margin:6px 18px 0}
+.detail-hero .big{font-size:40px;top:20px;left:18px}
+.detail-title{padding:16px 18px 0}
+.detail-title h2{margin:0 0 6px;font-size:24px;line-height:1.15}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.fact{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:11px 13px}
+.fact span{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:block}
+.fact b{font-size:14px;display:block;margin-top:3px;line-height:1.35}
+.block h3{font-size:16px;margin:20px 0 8px}
+.block p{color:var(--muted);font-size:14px;line-height:1.65;margin:0}
+.lineup{display:flex;flex-wrap:wrap;gap:8px}
+.lineup span{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700}
+.map-ph{border:1.5px dashed color-mix(in srgb,var(--accent) 55%,transparent);border-radius:16px;overflow:hidden;background:var(--panel2)}
+.map-ph svg{display:block;width:100%;height:150px}
+.map-foot{display:flex;gap:10px;align-items:center;padding:11px 13px;border-top:1px solid var(--line)}
+.map-foot .meta{margin:0;flex:1}
+.btn{border:none;border-radius:13px;padding:13px 18px;font-weight:800;font-size:15px;
+  background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.coral{background:var(--coral)}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn.small{padding:9px 14px;font-size:13.5px;border-radius:11px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.full{width:100%}
+.tix-table{border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.tix-row{display:flex;gap:10px;align-items:center;padding:13px 14px;border-top:1px solid var(--line)}
+.tix-row:first-child{border-top:none}
+.dot{width:12px;height:12px;border-radius:4px;flex:0 0 auto}
+.tix-row b{font-size:14.5px;display:block}
+.tix-row .meta{margin-top:1px}
+.tix-row .amt{margin-left:auto;text-align:right;font-weight:800;white-space:nowrap}
+.tix-row .amt small{display:block;color:var(--green);font-weight:700;font-size:11.5px}
+.tix-row .amt small.low{color:var(--coral)}
+.info-list{margin:0;padding:0;list-style:none}
+.info-list li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.5}
+.info-list li:last-child{border-bottom:none}
+.info-list b{flex:0 0 118px}
+.info-list span{color:var(--muted)}
+.org{display:flex;gap:12px;align-items:center;background:var(--panel2);border:1px solid var(--line);
+  border-radius:15px;padding:13px 14px}
+.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--coral));
+  color:#fff;display:grid;place-items:center;font-weight:800;font-family:"Archivo";flex:0 0 auto}
+.sticky-cta{position:sticky;bottom:0;background:color-mix(in srgb,var(--panel) 92%,transparent);
+  backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 18px 16px;
+  display:flex;gap:12px;align-items:center;margin:0 -18px -96px}
+.sticky-cta .from{font-size:12px;color:var(--muted)}
+.sticky-cta .from b{display:block;font-size:18px;color:var(--ink)}
+.sticky-cta .btn{flex:1}
+
+/* ticket + seat selection */
+.sel-card{border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:11px;width:100%;
+  text-align:left;background:var(--panel);color:var(--ink)}
+.sel-card.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--panel))}
+.sel-card .row{display:flex;align-items:center;gap:10px}
+.sel-card b{font-size:15.5px}
+.sel-card .amt{margin-left:auto;font-weight:800;font-size:16px}
+.sel-card p{margin:7px 0 0;color:var(--muted);font-size:13px;line-height:1.55}
+.qty-row{display:flex;align-items:center;gap:14px;background:var(--panel2);border:1px solid var(--line);
+  border-radius:15px;padding:12px 14px;margin:14px 0}
+.qty-row b{flex:1;font-size:14.5px}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
+  color:var(--ink);font-size:19px;font-weight:800;display:grid;place-items:center}
+.stepper output{font-weight:800;font-size:17px;min-width:22px;text-align:center}
+.summary{border:1px solid var(--line);border-radius:15px;padding:14px;background:var(--panel2)}
+.summary .line{display:flex;justify-content:space-between;font-size:13.5px;padding:4px 0;color:var(--muted)}
+.summary .line.total{border-top:1px dashed var(--line);margin-top:7px;padding-top:10px;
+  color:var(--ink);font-weight:800;font-size:16px}
+.stage{background:var(--ink);color:var(--bg);text-align:center;font-family:"Archivo";font-weight:800;
+  letter-spacing:.35em;font-size:12px;border-radius:0 0 60px 60px;padding:11px 0 15px;margin:4px 22px 16px}
+.legend{display:flex;flex-wrap:wrap;gap:7px 14px;font-size:12px;color:var(--muted);margin-bottom:14px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block;vertical-align:-2px;margin-right:5px;border:1.5px solid}
+.seatmap{display:flex;flex-direction:column;gap:5px;align-items:center}
+.zone-label{align-self:stretch;display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:11px 0 3px}
+.seat-row{display:flex;gap:4px;align-items:center}
+.row-lab{width:16px;font-size:11px;font-weight:800;color:var(--muted);text-align:center}
+.seat{width:27px;height:25px;min-height:25px;border-radius:7px 7px 3px 3px;border:1.5px solid;
+  font-size:9.5px;font-weight:800;padding:0;display:grid;place-items:center;background:var(--panel)}
+.seat.sold{background:var(--panel2);border-color:var(--line);color:var(--muted);opacity:.55;cursor:not-allowed}
+.seat.dim{opacity:.28;cursor:not-allowed}
+.seat.picked{color:#fff !important}
+.seat.orphan{outline:3px solid var(--coral);outline-offset:1px;
+  background:color-mix(in srgb,var(--amber) 45%,white) !important;color:#7a4d00 !important}
+.seat-rule{font-size:12.5px;color:var(--muted);margin:0 0 12px;line-height:1.5}
+.seat-alert{display:none;background:#fff4e0;color:#7a4d00;border:1.5px solid var(--amber);
+  border-radius:13px;padding:11px 13px;font-size:13.5px;font-weight:700;line-height:1.5;margin:0 0 13px}
+.seat-alert.on{display:block}
+@media(prefers-color-scheme:dark){.seat-alert{background:#3a2c07;color:var(--amber)}}
+.aisle{width:14px}
+@media(max-width:480px){
+  .seat{width:23px;height:23px;font-size:8.5px}
+  .seat-row{gap:3px}.aisle{width:8px}.row-lab{width:12px}
+  .pad{padding-left:14px;padding-right:14px}
+  .sticky-cta{margin:0 -14px -96px}
+}
+
+/* checkout / confirm */
+.field{margin-bottom:12px}
+.field label{font-size:12.5px;font-weight:800;display:block;margin-bottom:6px}
+.field input,.field select{width:100%;border:1px solid var(--line);background:var(--panel);
+  border-radius:12px;padding:12px 13px}
+.pay-opt{display:flex;gap:11px;align-items:center;border:2px solid var(--line);border-radius:14px;
+  padding:13px 14px;margin-bottom:10px;width:100%;text-align:left;background:var(--panel);color:var(--ink)}
+.pay-opt.on{border-color:var(--accent)}
+.pay-opt b{font-size:14.5px;display:block}
+.pay-opt span{font-size:12.5px;color:var(--muted)}
+.radio{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:0 0 auto;display:grid;place-items:center}
+.pay-opt.on .radio{border-color:var(--accent)}
+.pay-opt.on .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.promo{display:flex;gap:8px;margin-bottom:14px}
+.promo input{flex:1;min-width:0;border:1px dashed var(--line);border-radius:12px;padding:11px 13px;background:var(--panel2)}
+.success-ic{width:72px;height:72px;border-radius:50%;background:color-mix(in srgb,var(--green) 16%,var(--panel));
+  color:var(--green);display:grid;place-items:center;font-size:34px;margin:14px auto 10px;font-weight:800}
+.eticket{border:1.5px solid var(--line);border-radius:19px;overflow:hidden;margin:14px 0;background:var(--panel)}
+.eticket-head{padding:16px;color:#fff}
+.eticket-head b{font-family:"Archivo";font-size:18px;display:block;line-height:1.25}
+.eticket-head span{font-size:12.5px;opacity:.9}
+.eticket-body{padding:15px 16px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:11px 14px}
+.kv span{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:block}
+.kv b{font-size:14px;display:block;margin-top:2px}
+.qr{width:148px;height:148px;margin:16px auto 6px;border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff}
+.qr svg{width:100%;height:100%;display:block}
+.perf{border-top:2px dashed var(--line);margin:15px -16px 0;padding:13px 16px 2px;text-align:center}
+#toSeatsBtn,#toCheckoutBtn,#payBtn{position:sticky;bottom:12px;z-index:4;
+  box-shadow:0 10px 26px rgba(23,23,46,.28)}
+#toCheckoutBtn:disabled{opacity:1;background:#a8abc4}
+.wallet-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wallet-btn{background:#14142a;color:#fff;border:none;border-radius:13px;padding:12px 8px;font-weight:800;font-size:13.5px}
+.seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:14px}
+.seg button{flex:1;border:none;background:none;border-radius:9px;padding:9px;font-weight:800;color:var(--muted);font-size:13.5px}
+.seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.my-tix{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:11px;background:var(--panel)}
+.my-tix .row{display:flex;gap:10px;align-items:flex-start}
+.badge{font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.badge.green{background:color-mix(in srgb,var(--green) 15%,var(--panel));color:var(--green)}
+.badge.grey{background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+.badge.amber{background:#fff4e0;color:#8a5a00}
+.badge.red{background:color-mix(in srgb,var(--red) 13%,var(--panel));color:var(--red)}
+.badge.blue{background:color-mix(in srgb,var(--blue) 13%,var(--panel));color:var(--blue)}
+.my-tix .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.my-tix .acts .btn{flex:1}
+</style>
+</head>
+<body>
+<style>
+/* ---------- admin ---------- */
+.admin-frame{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.browser-bar{display:flex;align-items:center;gap:8px;padding:11px 16px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.browser-bar i{width:11px;height:11px;border-radius:50%;background:var(--line);display:block}
+.browser-bar .url{margin-left:8px;background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  font-size:12.5px;color:var(--muted);padding:5px 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-grid{display:grid;grid-template-columns:216px 1fr;min-height:640px}
+@media(max-width:820px){.admin-grid{grid-template-columns:1fr}}
+.sidebar{border-right:1px solid var(--line);padding:16px 12px;background:var(--panel2)}
+@media(max-width:820px){.sidebar{border-right:none;border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:6px;padding:12px}}
+.sidebar .who{padding:2px 8px 14px}
+@media(max-width:820px){.sidebar .who{display:none}}
+.sidebar .who b{font-size:14.5px;display:block}
+.sidebar .who span{font-size:12px;color:var(--muted)}
+.side-btn{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:none;background:none;
+  color:var(--muted);font-weight:700;font-size:14px;padding:10px 12px;border-radius:11px;margin-bottom:2px}
+@media(max-width:820px){.side-btn{width:auto;padding:8px 12px;border:1px solid var(--line);background:var(--panel);font-size:13px}}
+.side-btn.on{background:var(--accent);color:#fff}
+.admin-main{padding:22px;min-width:0}
+@media(max-width:640px){.admin-main{padding:16px 14px}}
+.admin-screen{display:none}
+.admin-screen.on{display:block}
+.admin-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.admin-head h2{margin:0;font-size:22px}
+.admin-head p{margin:3px 0 0;color:var(--muted);font-size:13px;width:100%}
+.admin-head .btn{margin-left:auto}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:1000px){.stat-grid{grid-template-columns:1fr 1fr}}
+.stat{border:1px solid var(--line);border-radius:15px;padding:15px;background:var(--panel)}
+.stat span{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.stat b{font-family:"Archivo";font-size:25px;display:block;margin:5px 0 2px}
+.stat small{color:var(--green);font-weight:700;font-size:12px}
+.stat small.down{color:var(--red)}
+.card{border:1px solid var(--line);border-radius:16px;padding:17px;background:var(--panel);margin-bottom:16px}
+.card h3{margin:0 0 4px;font-size:16px}
+.card .sub{color:var(--muted);font-size:12.5px;margin:0 0 13px}
+.two-col{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+@media(max-width:1000px){.two-col{grid-template-columns:1fr}}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);
+  padding:8px 8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+@media(max-width:700px){.hide-m{display:none}}
+.row-btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;
+  padding:6px 11px;font-weight:700;font-size:12.5px;min-height:32px}
+.row-btn.danger{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:14px}
+.toolbar input,.toolbar select{border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:10px 12px}
+.toolbar input{flex:1;min-width:170px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+@media(max-width:700px){.form-grid{grid-template-columns:1fr}}
+.form-grid .field{margin:0}
+.form-grid .wide{grid-column:1/-1}
+.field textarea{width:100%;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 13px;resize:vertical}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;gap:7px;align-items:center;border:1px solid var(--line);border-radius:999px;
+  padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer}
+.bar-row{display:grid;grid-template-columns:104px 1fr 74px;gap:10px;align-items:center;font-size:12.5px;margin-bottom:10px}
+.bar-track{height:12px;background:var(--panel2);border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.bar-fill{height:100%;border-radius:7px}
+.scan-box{border:2px dashed color-mix(in srgb,var(--accent) 55%,transparent);border-radius:18px;
+  padding:26px 18px;text-align:center;background:var(--panel2)}
+.scan-frame{width:170px;height:170px;margin:0 auto 14px;border:3px solid var(--accent);border-radius:20px;
+  position:relative;display:grid;place-items:center;color:var(--muted);font-size:13px;background:var(--panel)}
+.scan-frame::after{content:"";position:absolute;left:12px;right:12px;top:50%;height:2px;background:var(--coral)}
+
+/* hierarchy: breadcrumbs + detail tabs */
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:10px}
+.crumbs button{border:none;background:none;color:var(--accent);font-weight:800;padding:4px 2px;min-height:28px}
+.crumbs b{color:var(--ink)}
+.detail-tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);margin-bottom:16px;padding-bottom:10px}
+.detail-tabs button{border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  border-radius:999px;padding:8px 15px;font-weight:800;font-size:13.5px}
+.detail-tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.detail-panel{display:none}.detail-panel.on{display:block}
+.hierarchy{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.hierarchy div{flex:1 1 260px;border:1px dashed color-mix(in srgb,var(--accent) 50%,transparent);
+  border-radius:13px;padding:11px 14px;font-size:13px;line-height:1.5;background:var(--panel2)}
+.hierarchy b{color:var(--accent)}
+.mini-map{border:1px solid var(--line);border-radius:15px;padding:14px;background:var(--panel2);overflow:hidden}
+.mini-map .stage{margin:0 30px 12px}
+.mini-row{display:flex;gap:3px;justify-content:center;align-items:center;margin-bottom:3px}
+.mini-row .rl{width:14px;font-size:10px;font-weight:800;color:var(--muted);text-align:center}
+.mini-seat{width:16px;height:14px;border-radius:4px 4px 2px 2px;flex:0 0 auto}
+@media(max-width:640px){.mini-seat{width:12px;height:11px}.mini-row{gap:2px}}
+.mini-seat.blocked{background:repeating-linear-gradient(45deg,#9aa0b8 0 3px,#c9cdd9 3px 6px) !important}
+.mini-seat.soldm{opacity:.32}
+.zone-select{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:7px 8px;font-weight:700;font-size:13px;max-width:170px}
+.fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:11px}
+.link-card{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);
+  border-radius:15px;padding:15px;color:var(--ink)}
+.link-card b{font-size:15px;display:block;margin-bottom:4px}
+.link-card span{color:var(--muted);font-size:13px;line-height:1.5;display:block}
+.link-card:hover{border-color:var(--accent)}
+
+/* ---------- flow map ---------- */
+.flow-lane{margin-bottom:30px}
+.flow-lane h2{font-size:21px;margin:0 0 4px}
+.flow-lane>p{color:var(--muted);margin:0 0 16px;font-size:14px;line-height:1.55;max-width:760px}
+.flow-row{display:flex;flex-wrap:wrap;gap:0;align-items:stretch}
+.flow-box{background:var(--panel);border:1.5px solid var(--line);border-radius:15px;padding:14px;
+  width:168px;flex:0 0 auto}
+.flow-box b{font-size:14px;display:block;margin-bottom:4px}
+.flow-box span{font-size:12px;color:var(--muted);line-height:1.5;display:block}
+.flow-box .fn{font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.06em}
+.flow-arrow{display:grid;place-items:center;width:34px;color:var(--accent);font-size:19px;font-weight:800;flex:0 0 auto}
+@media(max-width:640px){.flow-box{width:calc(50% - 17px)}}
+.dec-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.dec-grid{grid-template-columns:1fr}}
+.dec{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}
+.dec h3{margin:0 0 5px;font-size:16px}
+.dec p{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 12px}
+
+/* modal + toast */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(12,12,28,.55);z-index:90;
+  align-items:flex-end;justify-content:center;padding:14px}
+.modal-bg.on{display:flex}
+@media(min-width:640px){.modal-bg{align-items:center}}
+.modal{background:var(--panel);border-radius:22px;width:min(430px,100%);padding:24px;max-height:92dvh;overflow-y:auto}
+.modal h2{margin:0 0 5px;font-size:21px}
+.modal p{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0 0 15px}
+.otp-row{display:flex;gap:9px;margin-bottom:13px}
+.otp-row input{flex:1;min-width:0;text-align:center;font-size:21px;font-weight:800;
+  border:1px solid var(--line);border-radius:12px;padding:12px 4px;background:var(--panel)}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,80px);opacity:0;visibility:hidden;background:#17172e;color:#fff;border-radius:13px;padding:13px 19px;
+  font-weight:700;font-size:14px;z-index:120;transition:transform .3s;max-width:calc(100vw - 32px);text-align:center;
+  box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+/* ---------- preview toolbar / desktop mode / RTL ---------- */
+.cust-toolbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--panel);
+  border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:20px}
+.cust-toolbar .tb-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cust-toolbar .tb-lab{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.seg-toggle{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:3px}
+.seg-toggle button{border:none;background:none;border-radius:8px;padding:8px 15px;font-weight:800;
+  color:var(--muted);font-size:13.5px;min-height:34px}
+.seg-toggle button.on{background:var(--accent);color:#fff}
+.cust-toolbar select{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 10px;font-weight:700}
+.cust-toolbar .tb-note{margin-inline-start:auto;font-size:12.5px;color:var(--muted)}
+.browser-chrome{display:none}
+.desktop-brand{display:none}
+#view-customer.desktop .cust-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+#view-customer.desktop .steps{position:static;order:0}
+#view-customer.desktop #stepList{display:flex;flex-wrap:wrap;gap:8px}
+#view-customer.desktop .step{flex:1 1 138px;margin:0;padding:10px 12px}
+#view-customer.desktop .step span span{display:none}
+#view-customer.desktop .note{margin-top:12px}
+#view-customer.desktop .note ul{columns:3;column-gap:28px}
+@media(max-width:820px){#view-customer.desktop .note ul{columns:1}}
+#view-customer.desktop .phone{width:100%;background:var(--panel);border:1px solid var(--line);
+  border-radius:20px;padding:0;overflow:hidden}
+#view-customer.desktop .phone-screen{height:auto;min-height:700px;border-radius:0}
+#view-customer.desktop .notch{display:none !important}
+@media(max-width:640px){
+  #view-customer.desktop .bottom-nav{flex-wrap:wrap;padding:8px 12px;gap:2px}
+  #view-customer.desktop .bottom-nav button{padding:8px 9px;font-size:13px}
+  #view-customer.desktop .desktop-brand{font-size:16px;margin-inline-end:6px}
+}
+#view-customer.desktop .screen{overflow:visible}
+#view-customer.desktop .browser-chrome{display:flex;align-items:center;gap:8px;order:-2;
+  padding:11px 16px;border-bottom:1px solid var(--line);background:var(--panel2)}
+#view-customer.desktop .browser-chrome i{width:11px;height:11px;border-radius:50%;background:var(--line);display:block}
+#view-customer.desktop .browser-chrome .url{margin-inline-start:8px;background:var(--panel);
+  border:1px solid var(--line);border-radius:8px;font-size:12.5px;color:var(--muted);padding:5px 12px}
+#view-customer.desktop .bottom-nav{order:-1;border-top:none;border-bottom:1px solid var(--line);
+  padding:8px 22px;align-items:center;gap:6px}
+#view-customer.desktop .bottom-nav button{flex:0 0 auto;flex-direction:row;gap:7px;
+  font-size:14px;padding:9px 15px}
+#view-customer.desktop .bottom-nav button .ic{display:none}
+#view-customer.desktop .desktop-brand{display:block;font-family:"Archivo";font-weight:800;
+  font-size:19px;margin-inline-end:18px}
+#view-customer.desktop .desktop-brand span{color:var(--accent)}
+#view-customer.desktop .app-head,#view-customer.desktop .back-row{padding-top:20px;
+  max-width:1140px;margin:0 auto;width:100%}
+#view-customer.desktop .pad{max-width:1140px;margin:0 auto;width:100%;padding:8px 28px 56px}
+#view-customer.desktop .ev-grid{grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:16px}
+#view-customer.desktop .ev .cover{height:128px}
+#view-customer.desktop .carousel{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}
+@media(max-width:900px){#view-customer.desktop .carousel{grid-template-columns:1fr}}
+#view-customer.desktop .feat{flex:none}
+#view-customer.desktop .searchbar input{padding:14px 16px}
+#view-customer.desktop .split{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);
+  gap:30px;align-items:start}
+@media(max-width:900px){#view-customer.desktop .split{grid-template-columns:minmax(0,1fr)}}
+#view-customer.desktop .split-side{position:sticky;top:86px}
+#view-customer.desktop .seat{width:34px;height:31px;font-size:11px}
+#view-customer.desktop .seat-row{gap:5px}
+@media(max-width:640px){
+  #view-customer.desktop .seat{width:min(23px,5.8vw);height:min(23px,5.8vw);font-size:8.5px}
+  #view-customer.desktop .seat-row{gap:3px}
+  #view-customer.desktop .aisle{width:8px}
+  #view-customer.desktop .row-lab{width:12px}
+}
+#view-customer.desktop #scr-confirm .pad{max-width:680px}
+#view-customer.desktop #myTicketList{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:900px){#view-customer.desktop #myTicketList{grid-template-columns:1fr}}
+#view-customer.desktop #myTicketList .my-tix{margin:0}
+#view-customer.desktop .sticky-cta{margin:14px 0 0;position:static;border:1px solid var(--line);
+  border-radius:15px;padding:14px}
+#view-customer.desktop #toSeatsBtn,#view-customer.desktop #toCheckoutBtn,
+#view-customer.desktop #payBtn{position:static}
+/* checkout two-column on desktop, stacked order preserved on mobile */
+.ck-layout{display:flex;flex-direction:column}
+#view-customer.desktop .ck-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);
+  gap:8px 30px;align-items:start}
+#view-customer.desktop .ck-details{grid-column:1;grid-row:1/span 2}
+#view-customer.desktop .ck-promo{grid-column:2;grid-row:1}
+#view-customer.desktop .ck-summary{grid-column:2;grid-row:2}
+#view-customer.desktop .ck-payopts{grid-column:1;grid-row:3}
+#view-customer.desktop .ck-pay{grid-column:2;grid-row:3}
+@media(max-width:900px){#view-customer.desktop .ck-layout{display:flex}}
+/* event detail: single column mobile, two-column desktop */
+.detail-layout{display:flex;flex-direction:column}
+.detail-layout>section{margin:0 18px}
+.detail-layout .d-hero{order:1;margin-top:6px}
+.detail-layout .d-title{order:2}
+.detail-layout .d-about{order:3}
+.detail-layout .d-lineup{order:4}
+.detail-layout .d-location{order:5}
+.detail-layout .d-side{display:contents}
+.detail-layout .d-tickets{order:6;margin:0 18px}
+.detail-layout .d-info{order:7}
+.detail-layout .d-organiser{order:8}
+.detail-layout .d-cta{order:9;margin:0}
+#view-customer.desktop .detail-layout{display:grid;max-width:1140px;margin:0 auto;width:100%;
+  padding:6px 28px 52px;gap:6px 36px;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);
+  grid-template-areas:"hero side" "title side" "about side" "lineup side" "location side" "info side" "organiser side"}
+#view-customer.desktop .detail-layout>section{margin:0}
+#view-customer.desktop .d-hero{grid-area:hero}
+#view-customer.desktop .detail-hero{margin:0;height:320px}
+#view-customer.desktop .d-title{grid-area:title}
+#view-customer.desktop .d-about{grid-area:about}
+#view-customer.desktop .d-lineup{grid-area:lineup}
+#view-customer.desktop .d-location{grid-area:location}
+#view-customer.desktop .d-info{grid-area:info}
+#view-customer.desktop .d-organiser{grid-area:organiser}
+#view-customer.desktop .d-side{display:block;grid-area:side;position:sticky;top:86px;align-self:start}
+#view-customer.desktop .d-tickets{margin:0}
+#view-customer.desktop .d-cta{margin-top:14px}
+@media(max-width:900px){
+  #view-customer.desktop .detail-layout{display:flex;padding:0}
+  #view-customer.desktop .detail-layout>section{margin:0 18px}
+  #view-customer.desktop .d-side{display:contents}
+  #view-customer.desktop .d-tickets{margin:0 18px}
+  #view-customer.desktop .d-cta{margin:0}
+  #view-customer.desktop .detail-hero{height:205px}
+  #view-customer.desktop .pad{padding-left:18px;padding-right:18px}
+}
+/* delivery checklist + badges */
+.delivery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+@media(max-width:560px){.delivery{grid-template-columns:1fr}}
+.delivery div{border:1px solid var(--line);border-radius:13px;padding:11px 13px;background:var(--panel2);
+  font-size:13px;line-height:1.45}
+.delivery b{display:block;font-size:13.5px}
+.delivery span{color:var(--muted)}
+.seat-badge{font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap;
+  background:color-mix(in srgb,var(--accent) 12%,var(--panel));color:var(--accent)}
+.seat-badge.ga{background:color-mix(in srgb,var(--green) 14%,var(--panel));color:var(--green)}
+/* RTL */
+[dir="rtl"] .back-btn{transform:scaleX(-1)}
+[dir="rtl"] .seatmap,[dir="rtl"] .qr,[dir="rtl"] .stage{direction:ltr}
+.icon-btn,.hold,.tix-row .amt,.sel-card .amt{margin-inline-start:auto}
+.icon-btn + .icon-btn{margin-inline-start:0}
+
+@media(prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-mark">E</div>
+      <div><b>EventGo</b><span>Event ticketing platform — wireframe for CleverTrip</span></div>
+    </div>
+    <nav class="tabs" aria-label="Wireframe sections">
+      <button class="tab on" data-view="customer">Customer App</button>
+      <button class="tab" data-view="admin">Admin Panel</button>
+      <button class="tab" data-view="flow">Flow Map</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>From discovering an event to gate entry, in one guided flow.<br>Desktop web and mobile app, run from one admin panel.</h1>
+    <p>A clickable wireframe for the B2C event platform: customers discover events on desktop web
+       or mobile, pick a ticket type, choose exact
+       seats where the event is reserved (or general admission where it is not), pay in their Gulf
+       currency, in English or Arabic, and receive the ticket by email, in the app and on WhatsApp.
+       Events are created by the platform admin only in Phase 1. Tap through it — every screen works.</p>
+    <div class="pills">
+      <span class="pill warn">Sample events, prices &amp; FX rates are illustrative</span>
+      <span class="pill">Ticket delivery: email + app + WhatsApp</span>
+      <span class="pill">Desktop + mobile · English + Arabic (RTL)</span>
+      <span class="pill">Multi-currency Gulf · mixed seating by event</span>
+      <span class="pill">Admin-only event creation (Phase 1)</span>
+    </div>
+  </section>
+
+  <!-- ================= CUSTOMER ================= -->
+  <section class="view on desktop" id="view-customer">
+    <div class="cust-toolbar" aria-label="Customer preview controls">
+      <div class="tb-group"><span class="tb-lab">Customer view</span>
+        <div class="seg-toggle" id="modeToggle">
+          <button class="on" data-mode="desktop" aria-pressed="true">🖥 Desktop web</button>
+          <button data-mode="mobile" aria-pressed="false">📱 Mobile app</button>
+        </div>
+      </div>
+      <div class="tb-group"><span class="tb-lab">Language</span>
+        <div class="seg-toggle" id="langToggle">
+          <button class="on" data-lang="en" aria-pressed="true">English</button>
+          <button data-lang="ar" aria-pressed="false">العربية</button>
+        </div>
+      </div>
+      <div class="tb-group"><span class="tb-lab">Currency</span>
+        <select id="currencySelect" aria-label="Currency">
+          <option value="AED">AED — UAE dirham</option>
+          <option value="SAR">SAR — Saudi riyal</option>
+          <option value="QAR">QAR — Qatari riyal</option>
+          <option value="KWD">KWD — Kuwaiti dinar</option>
+          <option value="BHD">BHD — Bahraini dinar</option>
+          <option value="OMR">OMR — Omani rial</option>
+        </select>
+      </div>
+      <span class="tb-note">Same flow, both form factors. Arabic flips the layout to RTL; prices re-price in the chosen currency.</span>
+    </div>
+    <div class="cust-grid">
+      <aside class="steps">
+        <div id="stepList"></div>
+        <div class="note">
+          <h3 id="noteTitle">Screen notes</h3>
+          <ul id="noteList"></ul>
+        </div>
+      </aside>
+
+      <div class="phone-col">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="browser-chrome"><i></i><i></i><i></i><span class="url">www.eventgo.example — desktop web (sample)</span></div>
+            <div class="notch"></div>
+
+            <!-- HOME -->
+            <div class="screen on" id="scr-home">
+              <div class="app-head">
+                <div class="loc"><span data-i18n="showingIn">Showing events in</span><b id="locLabel">All UAE</b></div>
+                <button class="icon-btn" id="bellBtn" aria-label="Notifications">🔔</button>
+                <button class="icon-btn" id="profileBtn" aria-label="Sign in">👤</button>
+              </div>
+              <div class="pad">
+                <div class="searchbar">
+                  <input id="searchInput" type="search" data-i18n-ph="searchPh" placeholder="Search events, artists, venues…" aria-label="Search events">
+                </div>
+                <div class="filters">
+                  <select id="cityFilter" aria-label="City">
+                    <option value="" data-i18n="allCities">All cities</option><option value="Dubai">Dubai</option>
+                    <option value="Abu Dhabi">Abu Dhabi</option><option value="Sharjah">Sharjah</option>
+                  </select>
+                  <select id="dateFilter" aria-label="Date">
+                    <option value="" data-i18n="allDates">All dates</option>
+                    <option value="weekend" data-i18n="weekend">This weekend</option>
+                    <option value="month" data-i18n="thisMonth">This month</option>
+                    <option value="later" data-i18n="later">Later</option>
+                  </select>
+                </div>
+                <div class="chips" id="catChips"></div>
+                <div class="sec-title"><h3 data-i18n="featured">Featured</h3><span data-i18n="featuredSub">Hand-picked by the admin team</span></div>
+                <div class="carousel" id="featuredRow"></div>
+                <div class="sec-title"><h3 id="gridTitle">All events</h3><span id="gridCount"></span></div>
+                <div class="ev-grid" id="eventGrid"></div>
+                <div class="empty" id="gridEmpty" hidden data-i18n="noEvents">No events match. Try clearing the search or filters.</div>
+              </div>
+            </div>
+
+            <!-- DETAIL -->
+            <div class="screen" id="scr-detail">
+              <div class="back-row">
+                <button class="back-btn" data-go="home" aria-label="Back">←</button><b data-i18n="eventDetails">Event details</b>
+                <button class="icon-btn" id="shareBtn" aria-label="Share event">↗</button>
+              </div>
+              <div id="detailBody"></div>
+            </div>
+
+            <!-- TICKETS -->
+            <div class="screen" id="scr-tickets">
+              <div class="back-row">
+                <button class="back-btn" data-go="detail" aria-label="Back">←</button><b data-i18n="chooseTickets">Choose tickets</b>
+                <span class="hold" data-hold>⏱ 10:00</span>
+              </div>
+              <div class="pad split">
+                <div class="split-main">
+                <p class="meta" id="ticketIntro" style="margin:2px 0 14px">Step 1 of 3 — pick a ticket type first.
+                  Your seats are then chosen inside that type's zone, so price and view always match.</p>
+                <div id="ticketOptions"></div>
+                </div>
+                <aside class="split-side">
+                <div class="qty-row" style="margin-top:0">
+                  <b data-i18n="howMany">How many tickets?</b>
+                  <div class="stepper">
+                    <button id="qtyMinus" aria-label="Fewer tickets">−</button>
+                    <output id="qtyOut">2</output>
+                    <button id="qtyPlus" aria-label="More tickets">+</button>
+                  </div>
+                </div>
+                <div class="summary" id="ticketSummary"></div>
+                <div style="height:14px"></div>
+                <button class="btn full" id="toSeatsBtn">Continue to seat selection →</button>
+                <p class="meta" style="text-align:center;margin-top:10px" data-i18n="holdNote">Seats are held for 10 minutes once selected.</p>
+                </aside>
+              </div>
+            </div>
+
+            <!-- SEATS -->
+            <div class="screen" id="scr-seats">
+              <div class="back-row">
+                <button class="back-btn" data-go="tickets" aria-label="Back">←</button><b data-i18n="selectSeats">Select seats</b>
+                <span class="hold" data-hold>⏱ 10:00</span>
+              </div>
+              <div class="pad split">
+                <div class="split-main">
+                <p class="meta" id="seatIntro" style="margin:2px 0 12px"></p>
+                <div class="stage" data-i18n="stage">STAGE</div>
+                <div class="legend" id="seatLegend"></div>
+                <p class="seat-rule" data-i18n="seatRule">⚠ Please don't leave a single seat empty between your seats — choose seats together.</p>
+                <div class="seat-alert" id="seatAlert" role="alert" aria-live="polite"></div>
+                <div class="seatmap" id="seatMap"></div>
+                <p class="meta" style="text-align:center;margin:14px 0" data-i18n="seatNote">Other zones are shown greyed because they belong to other ticket types</p>
+                <button class="btn ghost full" id="bestBtn" data-i18n="bestAvailable">✦ Best available — pick for me</button>
+                </div>
+                <aside class="split-side">
+                <div class="summary" id="seatSummary"></div>
+                <div style="height:14px"></div>
+                <button class="btn full" id="toCheckoutBtn" disabled>Continue to checkout →</button>
+                </aside>
+              </div>
+            </div>
+
+            <!-- CHECKOUT -->
+            <div class="screen" id="scr-checkout">
+              <div class="back-row">
+                <button class="back-btn" id="ckBack" data-go="seats" aria-label="Back">←</button><b data-i18n="checkout">Checkout</b>
+                <span class="hold" data-hold>⏱ 10:00</span>
+              </div>
+              <div class="pad ck-layout">
+                <section class="ck-details">
+                <div class="block"><h3 style="margin-top:4px" data-i18n="whoComing">Who is coming?</h3></div>
+                <div class="field"><label for="ckName" data-i18n="fullName">Full name</label>
+                  <input id="ckName" value="Ahmed Al Mansoori" autocomplete="name"></div>
+                <div class="field"><label for="ckEmail" data-i18n="emailLabel">Email — ticket will be sent here</label>
+                  <input id="ckEmail" type="email" value="ahmed@example.com" autocomplete="email"></div>
+                <div class="field"><label for="ckPhone" data-i18n="whatsappLabel">Mobile (WhatsApp) — ticket will be sent here too</label>
+                  <input id="ckPhone" type="tel" value="+971 50 123 4567" autocomplete="tel"></div>
+                </section>
+                <section class="ck-promo">
+                <div class="block"><h3 data-i18n="promoCode">Promo code</h3></div>
+                <div class="promo" style="margin-bottom:0">
+                  <input id="promoInput" placeholder="Try WELCOME10" aria-label="Promo code">
+                  <button class="btn ghost small" id="promoBtn" data-i18n="apply">Apply</button>
+                </div>
+                </section>
+                <section class="ck-summary">
+                <div class="block"><h3 data-i18n="orderSummary">Order summary</h3></div>
+                <div class="summary" id="checkoutSummary"></div>
+                <p class="meta" id="fxNote" style="margin-top:9px"></p>
+                </section>
+                <section class="ck-payopts">
+                <div class="block"><h3 data-i18n="payWith">Pay with</h3></div>
+                <div id="payOptions">
+                  <button class="pay-opt on" data-pay="Card">
+                    <span class="radio"></span>
+                    <span><b data-i18n="card">Debit / credit card</b><span>Visa, Mastercard, Amex</span></span>
+                  </button>
+                  <button class="pay-opt" data-pay="Apple Pay">
+                    <span class="radio"></span>
+                    <span><b>Apple Pay</b><span>Face ID confirmation</span></span>
+                  </button>
+                  <button class="pay-opt" data-pay="Google Pay">
+                    <span class="radio"></span>
+                    <span><b>Google Pay</b><span>Android devices</span></span>
+                  </button>
+                </div>
+                <p class="meta" data-i18n="gatewayNote">Payment gateway to be decided — final methods (card, Apple Pay, Google Pay, local schemes) depend on that choice. The gateway must support Gulf multi-currency charging and refunds to the original payment method.</p>
+                </section>
+                <section class="ck-pay">
+                <button class="btn coral full" id="payBtn">Pay now</button>
+                <p class="meta" style="text-align:center;margin-top:10px" data-i18n="payNote">Wireframe only — no real payment is taken. In production this opens the chosen gateway's secure sheet.</p>
+                </section>
+              </div>
+            </div>
+
+            <!-- CONFIRM -->
+            <div class="screen" id="scr-confirm">
+              <div class="pad" style="padding-top:52px">
+                <div class="success-ic">✓</div>
+                <h2 style="text-align:center;margin:0 0 4px;font-size:23px" data-i18n="confirmed">Booking confirmed</h2>
+                <p class="meta" style="text-align:center" id="confirmSub"></p>
+                <div id="confirmTicket"></div>
+                <div class="delivery" aria-label="Ticket delivery">
+                  <div><b data-i18n="delEmail">✉ Email</b><span data-i18n="delEmailSub">E-ticket PDF sent to your inbox</span></div>
+                  <div><b data-i18n="delApp">📱 In the app</b><span data-i18n="delAppSub">QR ticket saved in My Tickets</span></div>
+                  <div><b data-i18n="delWa">💬 WhatsApp</b><span data-i18n="delWaSub">Ticket link sent to your mobile</span></div>
+                </div>
+                <div class="wallet-row">
+                  <button class="wallet-btn" data-toast="Added to Apple Wallet (mock)"> Add to Apple Wallet</button>
+                  <button class="wallet-btn" data-toast="Added to Google Wallet (mock)">Add to Google Wallet</button>
+                </div>
+                <div style="height:12px"></div>
+                <button class="btn full" data-go="mytickets" data-i18n="viewMyTickets">View in My Tickets</button>
+                <div style="height:10px"></div>
+                <button class="btn ghost full" data-go="home" data-i18n="browseMore">Browse more events</button>
+              </div>
+            </div>
+
+            <!-- MY TICKETS -->
+            <div class="screen" id="scr-mytickets">
+              <div class="app-head"><div class="loc"><span data-i18n="yourBookings">Your bookings</span><b data-i18n="myTickets">My Tickets</b></div>
+                <button class="icon-btn" id="profileBtn2" aria-label="Account">👤</button></div>
+              <div class="pad">
+                <div class="seg" id="ticketSeg">
+                  <button class="on" data-seg="upcoming" data-i18n="upcoming">Upcoming</button>
+                  <button data-seg="past" data-i18n="past">Past</button>
+                </div>
+                <div id="myTicketList"></div>
+              </div>
+            </div>
+
+            <nav class="bottom-nav" aria-label="App">
+              <span class="desktop-brand">Event<span>Go</span></span>
+              <button class="on" data-nav="home"><span class="ic">⌂</span><span data-i18n="home">Home</span></button>
+              <button data-nav="home" data-focus-search="1"><span class="ic">⌕</span><span data-i18n="search">Search</span></button>
+              <button data-nav="mytickets"><span class="ic">🎟</span><span data-i18n="myTickets">My Tickets</span></button>
+              <button id="navProfile"><span class="ic">👤</span><span data-i18n="profile">Profile</span></button>
+            </nav>
+          </div>
+        </div>
+        <p class="phone-caption" id="custCaption">Desktop web — wide event grid, two-column event page with sticky booking panel, seat map with side summary, two-column checkout. Switch to Mobile app above to see the same flow in a phone frame. Tap any event, then <b>Book now</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ADMIN ================= -->
+  <section class="view" id="view-admin">
+    <div class="admin-frame">
+      <div class="browser-bar"><i></i><i></i><i></i>
+        <span class="url">admin.eventgo.example — sample data, illustrative</span></div>
+      <div class="admin-grid">
+        <aside class="sidebar" id="adminSidebar">
+          <div class="who"><b>EventGo Admin</b><span>Signed in as Platform Admin</span></div>
+        </aside>
+        <main class="admin-main">
+
+          <div class="admin-screen on" id="adm-dashboard">
+            <div class="admin-head"><h2>Dashboard</h2>
+              <p>Today at a glance — sales, tickets and what needs attention.</p></div>
+            <div class="hierarchy">
+              <div><b>Events → [Event] → Tickets / Seating</b><br>Ticket types, prices, inventory, sale windows and promo codes are set <b>per event</b>. Zone assignment and blocked seats are also per event.</div>
+              <div><b>Venues → [Venue] → Seat Map</b><br>The seat-map layout — zones, rows, seats, aisles, stage — is built <b>per venue</b> once and reused by every event held there.</div>
+            </div>
+            <div class="stat-grid">
+              <div class="stat"><span>Revenue (30 days, AED base)</span><b>AED 482,350</b><small>▲ 18% · sold in 6 Gulf currencies</small></div>
+              <div class="stat"><span>Tickets sold</span><b>6,214</b><small>▲ 12% vs last month</small></div>
+              <div class="stat"><span>Upcoming events</span><b>23</b><small>4 this weekend</small></div>
+              <div class="stat"><span>Refunds pending</span><b>7</b><small class="down">Needs review</small></div>
+            </div>
+            <div class="two-col">
+              <div class="card"><h3>Ticket sales — last 14 days</h3>
+                <p class="sub">Daily tickets sold across all events</p>
+                <svg viewBox="0 0 560 190" width="100%" height="190" role="img" aria-label="Bar chart of daily ticket sales">
+                  <g id="salesBars"></g>
+                  <line x1="8" y1="168" x2="552" y2="168" stroke="var(--line)"/>
+                </svg>
+              </div>
+              <div class="card"><h3>Sales by category</h3>
+                <p class="sub">Share of tickets sold, 30 days</p>
+                <div id="catBars"></div>
+              </div>
+            </div>
+            <div class="card"><h3>Upcoming events</h3><p class="sub">Next events on sale, with sell-through</p>
+              <table class="tbl"><thead><tr><th>Event</th><th class="hide-m">Date</th><th class="hide-m">Venue</th><th>Sold</th><th>Status</th></tr></thead>
+              <tbody id="dashEvents"></tbody></table>
+            </div>
+          </div>
+
+          <div class="admin-screen" id="adm-events">
+            <div class="admin-head"><h2>Events</h2>
+              <button class="btn small" data-adm-go="eventform">+ Create event</button>
+              <p>Phase 1: events are created by the platform admin only — organisers do not log in or self-publish. Drafts are invisible to customers.
+                 <b>Open an event</b> to manage its own tickets, seating, orders and check-in — there is no generic ticket list.</p></div>
+            <div class="toolbar">
+              <input id="admEventSearch" type="search" placeholder="Search events…" aria-label="Search admin events">
+              <select id="admEventStatus" aria-label="Status filter">
+                <option value="">All statuses</option><option>On sale</option>
+                <option>Draft</option><option>Sold out</option><option>Ended</option>
+              </select>
+            </div>
+            <div class="card" style="padding:6px 14px">
+              <table class="tbl"><thead><tr><th>Event</th><th class="hide-m">Date</th><th class="hide-m">City</th>
+                <th>Tickets</th><th>Status</th><th></th></tr></thead>
+              <tbody id="admEventRows"></tbody></table>
+            </div>
+          </div>
+
+          <div class="admin-screen" id="adm-eventform">
+            <div class="admin-head"><h2>Create / edit event</h2>
+              <p>Everything the customer sees on the event page comes from this form.</p></div>
+            <form class="card" id="eventForm">
+              <div class="form-grid">
+                <div class="field"><label>Event title (English)</label>
+                  <input value="Dubai Beats Live — Winter Edition"></div>
+                <div class="field"><label>Event title (Arabic) — shown in Arabic/RTL view</label>
+                  <input value="دبي بيتس لايف — نسخة الشتاء" dir="rtl"></div>
+                <div class="field"><label>Category</label>
+                  <select><option>Concerts</option><option>Sports</option><option>Theatre</option>
+                    <option>Comedy</option><option>Festivals</option><option>Business</option></select></div>
+                <div class="field"><label>Organiser</label>
+                  <select><option>LiveNation ME (sample)</option><option>Desert Events LLC</option><option>In-house</option></select></div>
+                <div class="field"><label>Venue — brings its seat-map template with it</label>
+                  <select><option>Coca-Cola Arena, Dubai — seat map: 4 zones, rows A–L</option>
+                    <option>Etihad Arena, Abu Dhabi — seat map: 4 zones, rows A–L</option>
+                    <option>Dubai Opera — seat map: stalls + boxes</option>
+                    <option>ADNEC, Abu Dhabi — no seat map (general admission)</option></select>
+                  <p class="sub" style="margin-top:7px">The layout itself is edited under <b>Venues → [Venue] → Seat Map</b>, never here.</p></div>
+                <div class="field"><label>Seating model for this event</label>
+                  <select id="seatingType"><option>Reserved seating — use the venue seat map</option>
+                    <option>General admission — no seats, sell by quantity</option>
+                    <option>Mixed — reserved zones + GA standing areas</option></select>
+                  <p class="sub" style="margin-top:7px">Mixed by event: the same venue can host a reserved concert one night and a GA show the next.</p></div>
+                <div class="field"><label>Date</label><input type="date" value="2027-01-16"></div>
+                <div class="field"><label>Start time</label><input type="time" value="20:00"></div>
+                <div class="field"><label>Gates open</label><input type="time" value="18:30"></div>
+                <div class="field"><label>Age limit</label>
+                  <select><option>All ages</option><option>12+</option><option>16+</option><option>18+</option></select></div>
+                <div class="field"><label>Description — English (shown on event page)</label>
+                  <textarea rows="3">One night, three headliners. Doors 6:30 PM, show 8 PM sharp…</textarea></div>
+                <div class="field"><label>Description — Arabic (RTL)</label>
+                  <textarea rows="3" dir="rtl">ليلة واحدة وثلاثة نجوم. تفتح الأبواب ٦:٣٠ مساءً…</textarea></div>
+                <div class="field wide"><label>Line-up / performers (comma separated)</label>
+                  <input value="DJ Nova, Layla K, The Sandstorms"></div>
+                <div class="field"><label>Banner image</label>
+                  <button type="button" class="btn ghost small" data-toast="Image upload opens here (mock)">Upload banner…</button></div>
+                <div class="field"><label>Map pin</label>
+                  <button type="button" class="btn ghost small" data-toast="Drop a pin on the venue map (mock)">Set location pin…</button></div>
+                <div class="field wide"><label>Tickets &amp; seating — managed inside this event, after saving</label>
+                  <div style="display:flex;gap:9px;flex-wrap:wrap">
+                    <button type="button" class="btn ghost small" data-open-event="0" data-open-tab="tickets">🎟 This event's Tickets tab →</button>
+                    <button type="button" class="btn ghost small" data-open-event="0" data-open-tab="seating">💺 This event's Seating tab →</button>
+                  </div>
+                  <p class="sub" style="margin-top:8px">Ticket types, prices (AED base + SAR / QAR / KWD / BHD / OMR), inventory,
+                    sale start/end and promo codes live in <b>Events → [This event] → Tickets</b>.
+                    Assigning those ticket types to the venue's zones and blocking seats for this show lives in
+                    <b>Events → [This event] → Seating</b>.</p></div>
+                <div class="field wide"><label>Refund policy — set by the organiser, shown to customers before payment</label>
+                  <select><option>Organiser policy: refund up to 7 days before the event</option>
+                    <option>Organiser policy: no refunds — transfer only</option>
+                    <option>Organiser policy: refund up to 48 hours before, 10% fee</option>
+                    <option>Full refund if event is cancelled or postponed (platform rule)</option></select>
+                  <p class="sub" style="margin-top:8px">The organiser decides the refund policy per event.
+                    The admin records it here, the customer sees it on the event page and at checkout, and refunds are processed against it.</p></div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+                <button type="submit" class="btn">Publish event</button>
+                <button type="button" class="btn ghost" data-toast="Saved as draft (mock)">Save as draft</button>
+                <button type="button" class="btn ghost" data-toast="Customer preview opens here (mock)">Preview as customer</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="admin-screen" id="adm-event-detail">
+            <nav class="crumbs" aria-label="Breadcrumb">
+              <button data-adm-go="events">Events</button><span>›</span><b id="evCrumb">Event</b>
+            </nav>
+            <div class="admin-head"><h2 id="evTitle">Event</h2>
+              <span id="evStatus"></span>
+              <button class="btn small ghost" data-adm-go="eventform">Edit event details</button>
+              <p id="evMeta"></p></div>
+            <div class="detail-tabs" id="evTabs" role="tablist" aria-label="Event sections">
+              <button class="on" data-ev-tab="overview">Overview</button>
+              <button data-ev-tab="tickets">🎟 Tickets <span style="font-weight:600;opacity:.75">· this event</span></button>
+              <button data-ev-tab="seating">💺 Seating <span style="font-weight:600;opacity:.75">· this event</span></button>
+              <button data-ev-tab="orders">Orders</button>
+              <button data-ev-tab="checkin">Check-in</button>
+            </div>
+            <div class="detail-panel on" id="evp-overview"></div>
+            <div class="detail-panel" id="evp-tickets"></div>
+            <div class="detail-panel" id="evp-seating"></div>
+            <div class="detail-panel" id="evp-orders"></div>
+            <div class="detail-panel" id="evp-checkin"></div>
+          </div>
+
+          <div class="admin-screen" id="adm-venue-detail">
+            <nav class="crumbs" aria-label="Breadcrumb">
+              <button data-adm-go="venues">Venues</button><span>›</span><b id="vnCrumb">Venue</b>
+            </nav>
+            <div class="admin-head"><h2 id="vnTitle">Venue</h2>
+              <button class="btn small ghost" data-toast="Edit venue name, address, capacity and facilities (mock)">Edit venue</button>
+              <p id="vnMeta"></p></div>
+            <div class="detail-tabs" id="vnTabs" role="tablist" aria-label="Venue sections">
+              <button data-vn-tab="details">Details</button>
+              <button class="on" data-vn-tab="seatmap">🗺 Seat Map <span style="font-weight:600;opacity:.75">· this venue</span></button>
+              <button data-vn-tab="events">Events at this venue</button>
+            </div>
+            <div class="detail-panel" id="vnp-details"></div>
+            <div class="detail-panel on" id="vnp-seatmap"></div>
+            <div class="detail-panel" id="vnp-events"></div>
+          </div>
+
+          <div class="admin-screen" id="adm-orders">
+            <div class="admin-head"><h2>Bookings &amp; orders</h2>
+              <p>Cross-event order search, in the currency paid. One event's orders also live under <b>Events → [Event] → Orders</b>.  Refund from the row against the organiser's policy for that event — the customer is notified by email and WhatsApp.</p></div>
+            <div class="toolbar">
+              <input id="orderSearch" type="search" placeholder="Search order no, name, email, event…" aria-label="Search orders">
+              <select id="orderStatus" aria-label="Order status">
+                <option value="">All statuses</option><option>Confirmed</option>
+                <option>Refunded</option><option>Cancelled</option>
+              </select>
+            </div>
+            <div class="card" style="padding:6px 14px">
+              <table class="tbl"><thead><tr><th>Order</th><th>Customer</th><th class="hide-m">Event</th>
+                <th class="hide-m">Seats</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+              <tbody id="orderRows"></tbody></table>
+            </div>
+          </div>
+
+          <div class="admin-screen" id="adm-users">
+            <div class="admin-head"><h2>User management</h2>
+              <p>Customers and staff accounts. Organisers are partner records managed by the admin in Phase 1 — they do not create events or log in.</p></div>
+            <div class="stat-grid" style="grid-template-columns:repeat(3,1fr)">
+              <div class="stat"><span>Customers</span><b>18,442</b><small>▲ 640 this month</small></div>
+              <div class="stat"><span>Organiser records</span><b>37</b><small>Managed by admin · no login (Phase 1)</small></div>
+              <div class="stat"><span>Staff accounts</span><b>12</b><small>Admin · Support · Gate</small></div>
+            </div>
+            <div class="card" style="padding:6px 14px">
+              <table class="tbl"><thead><tr><th>Name</th><th class="hide-m">Contact</th><th>Role</th>
+                <th class="hide-m">Orders</th><th>Status</th><th></th></tr></thead>
+              <tbody id="userRows"></tbody></table>
+            </div>
+            <div class="card"><h3>Roles &amp; permissions</h3>
+              <p class="sub">Who can do what — agreed before build, enforced by the system</p>
+              <table class="tbl"><thead><tr><th>Role</th><th>Can do</th></tr></thead><tbody>
+                <tr><td><b>Platform Admin</b></td><td>Everything — creates and publishes all events (Phase 1), payouts and refunds</td></tr>
+                <tr><td><b>Organiser</b></td><td>No login in Phase 1. Admin creates their events, records their refund policy, and shares sales reports and guest lists with them</td></tr>
+                <tr><td><b>Support</b></td><td>View orders, resend tickets, process approved refunds</td></tr>
+                <tr><td><b>Gate staff</b></td><td>Scan tickets at check-in only</td></tr>
+                <tr><td><b>Customer</b></td><td>Buy, view, transfer and download own tickets</td></tr>
+              </tbody></table>
+            </div>
+          </div>
+
+          <div class="admin-screen" id="adm-venues">
+            <div class="admin-head"><h2>Venues</h2>
+              <button class="btn small" data-toast="New venue form opens here (mock)">+ Add venue</button>
+              <p>Seat management lives here, <b>per venue</b>: each venue's seat-map layout (zones, rows, seats, aisles, stage)
+                 is built once as a reusable template. <b>Open a venue</b> to edit its map. Ticket prices are never set on a venue —
+                 they belong to each event, which assigns its ticket types to these zones.</p></div>
+            <div class="card" style="padding:6px 14px">
+              <table class="tbl"><thead><tr><th>Venue</th><th class="hide-m">City</th><th>Capacity</th>
+                <th class="hide-m">Seat map</th><th>Events</th><th></th></tr></thead>
+              <tbody id="venueRows"></tbody></table>
+            </div>
+          </div>
+
+          <div class="admin-screen" id="adm-reports">
+            <div class="admin-head"><h2>Reports &amp; payouts</h2>
+              <button class="btn small ghost" data-toast="Report exported as CSV (mock)">Export CSV</button>
+              <p>What sold, what the platform earned, and what organisers are owed. Reported in AED base; settlement per currency depends on the payment gateway still to be decided.</p></div>
+            <div class="stat-grid">
+              <div class="stat"><span>Gross sales (30d)</span><b>AED 482,350</b><small>All events</small></div>
+              <div class="stat"><span>Platform commission</span><b>AED 48,235</b><small>10% sample rate</small></div>
+              <div class="stat"><span>Due to organisers</span><b>AED 391,880</b><small>Next payout 5 Jan</small></div>
+              <div class="stat"><span>Refunds issued</span><b>AED 9,240</b><small class="down">1.9% of sales</small></div>
+            </div>
+            <div class="card"><h3>Payouts by organiser</h3><p class="sub">Settled after each event, minus commission and refunds</p>
+              <table class="tbl"><thead><tr><th>Organiser</th><th class="hide-m">Events</th><th>Gross</th>
+                <th class="hide-m">Commission</th><th>Payout</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td><b>LiveNation ME (sample)</b></td><td class="hide-m">6</td><td>AED 214,500</td><td class="hide-m">AED 21,450</td><td><b>AED 193,050</b></td><td><span class="badge amber">Scheduled</span></td></tr>
+                <tr><td><b>Desert Events LLC</b></td><td class="hide-m">4</td><td>AED 128,900</td><td class="hide-m">AED 12,890</td><td><b>AED 116,010</b></td><td><span class="badge green">Paid</span></td></tr>
+                <tr><td><b>Yas Entertainment</b></td><td class="hide-m">3</td><td>AED 92,300</td><td class="hide-m">AED 9,230</td><td><b>AED 83,070</b></td><td><span class="badge amber">Scheduled</span></td></tr>
+              </tbody></table>
+            </div>
+          </div>
+
+          <div class="admin-screen" id="adm-checkin">
+            <div class="admin-head"><h2>Check-in / gate scanning</h2>
+              <p>Gate staff scan the QR on the customer's ticket. One scan admits; a second scan is rejected.</p></div>
+            <div class="two-col">
+              <div class="scan-box">
+                <div class="scan-frame">Camera view<br>(QR scanner)</div>
+                <div class="promo" style="max-width:360px;margin:0 auto">
+                  <input id="scanInput" placeholder="Or type ticket code — try EG-88412" aria-label="Ticket code">
+                  <button class="btn small" id="scanBtn">Check</button>
+                </div>
+                <div id="scanResult" style="margin-top:15px"></div>
+              </div>
+              <div class="card"><h3>Tonight — Dubai Beats Live</h3>
+                <p class="sub">Live gate count</p>
+                <div class="stat-grid" style="grid-template-columns:1fr 1fr;margin:0">
+                  <div class="stat"><span>Checked in</span><b id="checkedIn">1,284</b><small>of 2,000 tickets</small></div>
+                  <div class="stat"><span>Still expected</span><b id="stillExpected">716</b><small>Gates close 9 PM</small></div>
+                </div>
+                <p class="sub" style="margin-top:14px">Also needed at the gate: offline mode if venue Wi-Fi drops,
+                  manual name search for dead phone batteries, and a duplicate-scan warning with the first scan time.</p>
+              </div>
+            </div>
+          </div>
+
+        </main>
+      </div>
+    </div>
+    <p class="phone-caption" style="margin:14px auto 0">Admin panel — <b>Events → open an event → Tickets / Seating</b> (per event);
+      <b>Venues → open a venue → Seat Map</b> (per venue). Orders can be searched and refunded, and check-in
+      accepts the sample code <b>EG-88412</b>.</p>
+  </section>
+
+  <!-- ================= FLOW MAP ================= -->
+  <section class="view" id="view-flow">
+    <div class="flow-lane">
+      <h2>Customer flow (B2C)</h2>
+      <p>The buying journey, identical on desktop web and mobile app, in English or Arabic (RTL),
+         priced in the customer's Gulf currency. Seating is <b>mixed by event</b>: reserved events
+         follow Ticketmaster / Platinumlist practice — <b>ticket type first, then seats inside that
+         type's zone</b> — while general-admission events skip the seat map and sell by quantity.
+         A 10-minute hold timer protects seats (or GA inventory) through payment.</p>
+      <div class="flow-row" id="flowCustomer"></div>
+    </div>
+    <div class="flow-lane">
+      <h2>Admin flow</h2>
+      <p>How an event gets from an idea to a paid-out show. In Phase 1 the <b>platform admin creates
+         every event</b> — organisers supply details and their refund policy offline.
+         <b>Tickets are per event</b> (types, prices, inventory, sale windows, promos);
+         <b>the seat map is per venue</b> (layout built once, reused), and each event assigns its
+         ticket types to that venue's zones and blocks seats for its own show.</p>
+      <div class="flow-row" id="flowAdmin"></div>
+    </div>
+    <div class="flow-lane">
+      <h2>What happens behind the scenes</h2>
+      <p>The parts customers never see, which the build must still handle.</p>
+      <div class="dec-grid">
+        <div class="dec"><h3>Seat holding &amp; double-booking</h3>
+          <p>Selected seats lock for 10 minutes. If payment fails or time runs out, they release
+             automatically. Two customers can never buy the same seat — the lock is checked again
+             at payment confirmation. A selection that would leave a single empty seat between the
+             customer's seats — or between their seat and a sold seat or aisle — is blocked with a
+             warning, so isolated single seats are not stranded unsold.</p></div>
+        <div class="dec"><h3>Payment failure &amp; refunds</h3>
+          <p>Failed payment keeps the order as "payment pending" with a retry link. Refunds go back
+             to the original card through the gateway; the order, ticket and payout all update together.</p></div>
+        <div class="dec"><h3>Ticket delivery — email + app + WhatsApp</h3>
+          <p>On payment success the ticket goes out on all three channels — QR in
+             My Tickets, email with PDF, and a WhatsApp message to the mobile given at checkout —
+             plus Add to Apple / Google Wallet. Each ticket has a unique code; screenshots of an
+             already-scanned ticket are rejected at the gate.</p></div>
+        <div class="dec"><h3>Arabic (RTL) + multi-currency</h3>
+          <p>Every customer screen mirrors for Arabic; event content is entered in both languages by
+             the admin. Prices are set per Gulf currency (AED, SAR, QAR, KWD, BHD, OMR) and charged
+             in the customer's chosen currency — the gateway, still to be decided, must support this
+             plus refunds to the original payment method.</p></div>
+        <div class="dec"><h3>Refund policy — organiser decides</h3>
+          <p>Each event carries its organiser's refund policy, recorded by the admin and shown on the
+             event page before payment. Refund requests are judged against that policy; cancellation
+             or postponement always means a full refund.</p></div>
+        <div class="dec"><h3>Event changes</h3>
+          <p>Postponement or cancellation triggers a bulk email/WhatsApp to every buyer of that event,
+             with refund or transfer options per the organiser's policy recorded in the event form.
+             No travel bundle is planned — ticketing only.</p></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal-bg" id="authModal" role="dialog" aria-modal="true" aria-label="Sign in">
+  <div class="modal">
+    <h2 id="authTitle">Welcome to EventGo</h2>
+    <p>Sign in to see your tickets across devices. You can also check out as a guest and create
+       the account from the ticket email.</p>
+    <div class="seg" id="authSeg">
+      <button class="on" data-auth="otp">Mobile OTP</button>
+      <button data-auth="email">Email</button>
+    </div>
+    <div id="authOtp">
+      <div class="field"><label for="authPhone">Mobile number</label>
+        <input id="authPhone" type="tel" value="+971 50 123 4567"></div>
+      <div id="otpBlock" hidden>
+        <label style="font-size:12.5px;font-weight:800;display:block;margin-bottom:6px">Enter the 4-digit code (any code works here)</label>
+        <div class="otp-row">
+          <input maxlength="1" inputmode="numeric" value="1" aria-label="Digit 1">
+          <input maxlength="1" inputmode="numeric" value="2" aria-label="Digit 2">
+          <input maxlength="1" inputmode="numeric" value="3" aria-label="Digit 3">
+          <input maxlength="1" inputmode="numeric" value="4" aria-label="Digit 4">
+        </div>
+      </div>
+      <button class="btn full" id="otpBtn">Send OTP</button>
+    </div>
+    <div id="authEmail" hidden>
+      <div class="field"><label for="authEmailInput">Email</label>
+        <input id="authEmailInput" type="email" value="ahmed@example.com"></div>
+      <div class="field"><label for="authPass">Password</label>
+        <input id="authPass" type="password" value="password"></div>
+      <button class="btn full" id="emailBtn">Sign in</button>
+      <p style="text-align:center;margin:12px 0 0">New here? <a href="#" id="signupLink">Create an account</a></p>
+    </div>
+    <div style="height:10px"></div>
+    <button class="btn ghost full" id="guestBtn">Continue as guest</button>
+    <div style="height:8px"></div>
+    <button class="btn ghost full" id="authClose">Close</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+var $ = function(s, r){ return (r||document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+var toastTimer = null;
+function toast(msg, ms){
+  var t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("on"); }, ms || 3200);
+}
+/* Multi-currency Gulf. Base prices are AED; rates illustrative. */
+var CURRENCIES = {
+  AED:{rate:1, dec:2}, SAR:{rate:1.02, dec:2}, QAR:{rate:0.99, dec:2},
+  KWD:{rate:0.084, dec:3}, BHD:{rate:0.103, dec:3}, OMR:{rate:0.105, dec:3}
+};
+var LANG = "en", CURRENCY = "AED";
+function aed(n){
+  var c = CURRENCIES[CURRENCY], v = n * c.rate;
+  var dec = (v % 1 === 0 && c.dec === 2) ? 0 : c.dec;
+  return CURRENCY + " " + v.toLocaleString("en-US",{minimumFractionDigits:dec, maximumFractionDigits:c.dec});
+}
+var AR = {
+  showingIn:"عرض الفعاليات في", allUAE:"كل الإمارات", searchPh:"ابحث عن فعاليات أو فنانين أو أماكن…",
+  allCities:"كل المدن", allDates:"كل التواريخ", weekend:"نهاية هذا الأسبوع", thisMonth:"هذا الشهر",
+  later:"لاحقاً", featured:"مميز", featuredSub:"مختارة من فريق الإدارة", allEvents:"كل الفعاليات",
+  eventSingular:"فعالية", eventPlural:"فعاليات", noEvents:"لا توجد فعاليات مطابقة. جرّب مسح البحث أو الفلاتر.",
+  from:"ابتداءً من", reserved:"مقاعد محددة", ga:"دخول عام", mixed:"مختلط",
+  eventDetails:"تفاصيل الفعالية", chooseTickets:"اختر التذاكر", selectSeats:"اختر المقاعد",
+  checkout:"إتمام الشراء", howMany:"كم تذكرة؟", holdNote:"تُحجز المقاعد لمدة ١٠ دقائق بعد اختيارها.",
+  stage:"المسرح", seatNote:"المناطق الأخرى مظللة لأنها تخص أنواع تذاكر أخرى",
+  bestAvailable:"✦ أفضل مقاعد متاحة — اختر لي",
+  seatRule:"⚠ يرجى عدم ترك مقعد واحد فارغاً بين مقاعدك — اختر مقاعد متجاورة.", whoComing:"من سيحضر؟", fullName:"الاسم الكامل",
+  emailLabel:"البريد الإلكتروني — ستُرسل التذكرة هنا",
+  whatsappLabel:"الجوال (واتساب) — ستُرسل التذكرة هنا أيضاً",
+  promoCode:"رمز الخصم", apply:"تطبيق", orderSummary:"ملخص الطلب", payWith:"ادفع بواسطة",
+  card:"بطاقة ائتمان / خصم",
+  gatewayNote:"بوابة الدفع لم تُحسم بعد — وسائل الدفع النهائية تعتمد على هذا القرار. يجب أن تدعم البوابة عملات الخليج والاسترداد لوسيلة الدفع الأصلية.",
+  payNote:"نموذج تجريبي — لا يتم خصم أي مبلغ. في الإنتاج تفتح صفحة البوابة الآمنة.",
+  confirmed:"تم تأكيد الحجز", delEmail:"✉ البريد الإلكتروني", delEmailSub:"أُرسلت التذكرة PDF إلى بريدك",
+  delApp:"📱 في التطبيق", delAppSub:"حُفظت تذكرة QR في تذاكري",
+  delWa:"💬 واتساب", delWaSub:"أُرسل رابط التذكرة إلى جوالك",
+  viewMyTickets:"عرض في تذاكري", browseMore:"تصفح فعاليات أخرى",
+  yourBookings:"حجوزاتك", myTickets:"تذاكري", upcoming:"قادمة", past:"سابقة",
+  home:"الرئيسية", search:"بحث", profile:"حسابي",
+  dateTime:"التاريخ والوقت", gatesOpen:"تفتح الأبواب", venue:"المكان", ticketsFrom:"التذاكر من",
+  about:"عن الفعالية", lineup:"المشاركون", location:"الموقع", ticketTypes:"أنواع التذاكر",
+  importantInfo:"معلومات مهمة", organiser:"المنظم", bookNow:"احجز الآن", directions:"الاتجاهات",
+  follow:"تابع", ageLimit:"العمر", parking:"مواقف السيارات", refundPolicy:"سياسة الاسترداد",
+  entry:"الدخول", entryText:"تذكرة جوال فقط — رمز QR في تذاكري، بدون طباعة",
+  available:"متاحة", onlyLeft:"تبقى فقط", gaTag:"دخول عام — بدون مقعد محدد",
+  reservedTag:"مقعد محدد على الخريطة", verifiedOrganiser:"منظم موثّق",
+  continueSeats:"المتابعة لاختيار المقاعد ←", continueCheckout:"المتابعة لإتمام الشراء ←",
+  seats:"المقاعد", selected:"المختارة", of:"من", zone:"منطقة", sold:"محجوز",
+  serviceFee:"رسوم الخدمة (٥٪)", vatFee:"ضريبة القيمة المضافة على رسوم الخدمة (٥٪)",
+  feesAtCheckout:"تظهر عند إتمام الشراء", total:"المجموع", promoLine:"خصم WELCOME10 (−١٠٪)",
+  pay:"ادفع", withWord:"بواسطة", ticketType:"نوع التذكرة", name:"الاسم",
+  bookingRef:"رقم الحجز", paid:"المدفوع", showQr:"اعرض رمز QR عند البوابة",
+  valid:"صالحة", used:"مستخدمة", viewQr:"عرض QR", transfer:"نقل", download:"تنزيل",
+  receipt:"الإيصال", rateEvent:"قيّم الفعالية",
+  cats:{All:"الكل",Concerts:"حفلات",Sports:"رياضة",Theatre:"مسرح",Comedy:"كوميديا",Festivals:"مهرجانات",Business:"أعمال"},
+  types:{platinum:"بلاتيني",vip:"VIP",premium:"مميز",general:"عام"}
+};
+function t(key){ return LANG === "ar" && AR[key] ? AR[key] : null; }
+function tx(key, en){ return t(key) || en; }
+function catName(c){ return LANG === "ar" && AR.cats[c] ? AR.cats[c] : c; }
+function typeName(tt){ return LANG === "ar" && AR.types[tt.id] ? AR.types[tt.id] : tt.name; }
+
+/* ---------------- data (illustrative) ---------------- */
+var TICKET_TYPES = [
+  {id:"platinum", name:"Platinum", price:599, color:"#7c3aed", perks:"Front rows · lounge access · welcome drink · fast-track entry", left:42},
+  {id:"vip",      name:"VIP",      price:449, color:"#ff6b35", perks:"Premium view · lounge access · fast-track entry", left:118},
+  {id:"premium",  name:"Premium",  price:299, color:"#2563eb", perks:"Great central view · standard entry", left:264},
+  {id:"general",  name:"General",  price:199, color:"#0e9f6e", perks:"Rear section · standard entry", left:512}
+];
+var EVENTS = [
+  {id:1,title:"Dubai Beats Live — Winter Edition",cat:"Concerts",city:"Dubai",venue:"Coca-Cola Arena",
+   date:"Sat 16 Jan 2027",time:"8:00 PM",gates:"6:30 PM",when:"month",from:199,grad:"g1",initials:"DB",featured:true,
+   lineup:["DJ Nova","Layla K","The Sandstorms"],
+   about:"One night, three headliners. Dubai Beats Live returns with a full production show — arena sound, light design and a closing set that runs past midnight.",
+   address:"Coca-Cola Arena, City Walk, Al Safa, Dubai",age:"16+ (under 16 with an adult)",
+   parking:"City Walk parking, first 3 hours free with ticket validation",organiser:"LiveNation ME (sample)"},
+  {id:2,title:"Abu Dhabi Comedy Night",cat:"Comedy",city:"Abu Dhabi",venue:"Etihad Arena, Yas Island",
+   date:"Fri 8 Jan 2027",time:"9:00 PM",gates:"7:30 PM",when:"weekend",from:149,grad:"g7",initials:"AC",featured:true,
+   lineup:["Omar Farouk","Sara Nasser","The Improv Gang"],
+   about:"Three stand-ups, one stage, zero mercy. The region's sharpest comics on Yas Island for one night only.",
+   address:"Etihad Arena, Yas Bay Waterfront, Yas Island, Abu Dhabi",age:"18+",
+   parking:"Yas Bay parking, AED 20 flat after 6 PM",organiser:"Desert Events LLC"},
+  {id:3,title:"Desert Rock Festival — 2 Days",cat:"Festivals",city:"Dubai",venue:"Dubai Media City Amphitheatre",
+   date:"Fri 29 – Sat 30 Jan 2027",time:"4:00 PM",gates:"3:00 PM",when:"later",from:349,grad:"g3",initials:"DR",featured:true,
+   lineup:["Kayan","Desert Foxes","Noura","Static Bloom"],
+   about:"Two days of rock under open sky — 14 acts across two stages, food trucks and a sunset headline set each evening.",
+   address:"Dubai Media City Amphitheatre, Al Sufouh, Dubai",age:"All ages (under 12 free with adult)",
+   parking:"Media City paid parking; metro to Al Khail station recommended",organiser:"Desert Events LLC"},
+  {id:4,title:"Dubai T20 Clash: Falcons vs Royals",cat:"Sports",city:"Dubai",venue:"Dubai International Stadium",
+   date:"Sun 10 Jan 2027",time:"7:30 PM",gates:"5:30 PM",when:"weekend",from:75,grad:"g4",initials:"T20",
+   lineup:["Dubai Falcons","Abu Dhabi Royals"],
+   about:"The Gulf derby under lights. Falcons host the Royals in a must-win T20 — expect a full house and a loud last over.",
+   address:"Dubai International Stadium, Dubai Sports City",age:"All ages",
+   parking:"Free stadium parking, gates P1–P4",organiser:"Yas Entertainment"},
+  {id:5,title:"Swan Lake — Royal Ballet Tour",cat:"Theatre",city:"Dubai",venue:"Dubai Opera",
+   date:"Thu 21 Jan 2027",time:"8:00 PM",gates:"7:00 PM",when:"month",from:275,grad:"g6",initials:"SL",
+   lineup:["Royal Ballet Touring Company","Live orchestra"],
+   about:"Tchaikovsky's masterpiece with a full live orchestra, in the most beautiful room in the city. One performance only.",
+   address:"Dubai Opera, Sheikh Mohammed bin Rashid Blvd, Downtown Dubai",age:"6+",
+   parking:"Opera district parking, AED 10/hour",organiser:"Dubai Opera (sample)"},
+  {id:6,title:"Future Business Summit 2027",cat:"Business",city:"Abu Dhabi",venue:"ADNEC Centre",
+   date:"Tue 2 – Wed 3 Feb 2027",time:"9:00 AM",gates:"8:00 AM",when:"later",from:899,grad:"g2",initials:"FB",
+   lineup:["40+ speakers","Startup showcase","Investor lounge"],
+   about:"Two days on AI, fintech and the Gulf's next decade — keynotes, panels and a startup showcase floor.",
+   address:"ADNEC Centre, Al Rawdah, Abu Dhabi",age:"18+ (business event)",
+   parking:"ADNEC multi-storey, free for delegates",organiser:"In-house"},
+  {id:7,title:"Sharjah Food & Culture Fest",cat:"Festivals",city:"Sharjah",venue:"Al Majaz Waterfront",
+   date:"Sat 9 Jan 2027",time:"5:00 PM",gates:"4:00 PM",when:"weekend",from:49,grad:"g5",initials:"SF",
+   lineup:["60 food stalls","Live cooking stage","Folk performances"],
+   about:"Sixty stalls, a live cooking stage and folk performances on the waterfront as the sun goes down.",
+   address:"Al Majaz Waterfront, Corniche Street, Sharjah",age:"All ages",
+   parking:"Al Majaz parking, AED 5/hour",organiser:"Desert Events LLC"},
+  {id:8,title:"Yas Island EDM Night",cat:"Concerts",city:"Abu Dhabi",venue:"Etihad Park, Yas Island",
+   date:"Fri 22 Jan 2027",time:"10:00 PM",gates:"8:00 PM",when:"month",from:229,grad:"g8",initials:"EDM",
+   lineup:["KAIRO","Mira Sol","Bassline Society"],
+   about:"Open-air electronic night on Yas Island — three DJs, one massive stage, fireworks at close.",
+   address:"Etihad Park, Yas Island, Abu Dhabi",age:"18+",
+   parking:"Yas Island general parking, free",organiser:"Yas Entertainment"}
+];
+/* Mixed seating by event + organiser-decides refunds */
+var EVENT_META = {
+  1:{seating:"reserved", refund:"Organiser policy: refund up to 7 days before the event. Full refund if cancelled or postponed."},
+  2:{seating:"reserved", refund:"Organiser policy: no refunds — transfer to a friend instead. Full refund if cancelled or postponed."},
+  3:{seating:"ga", refund:"Organiser policy: refund up to 14 days before, less a 10% fee. Full refund if cancelled or postponed."},
+  4:{seating:"mixed", refund:"Organiser policy: refund up to 48 hours before the match. Full refund if cancelled or postponed."},
+  5:{seating:"reserved", refund:"Organiser policy: exchange to another performance only, no refunds. Full refund if cancelled or postponed."},
+  6:{seating:"ga", refund:"Organiser policy: refund up to 30 days before; name transfer free until the event day."},
+  7:{seating:"ga", refund:"Organiser policy: refund up to 3 days before the event. Full refund if cancelled or postponed."},
+  8:{seating:"mixed", refund:"Organiser policy: no refunds — transfer only. Full refund if cancelled or postponed."}
+};
+EVENTS.forEach(function(ev){
+  ev.seating = EVENT_META[ev.id].seating;
+  ev.refund = EVENT_META[ev.id].refund;
+});
+function seatingLabel(ev){
+  if (ev.seating === "reserved") return tx("reserved","Reserved seating");
+  if (ev.seating === "ga") return tx("ga","General admission");
+  return tx("mixed","Mixed") + " · " + tx("reserved","Reserved") + " + " + tx("ga","GA");
+}
+/* Reserved events always pick seats; GA never; mixed: Platinum/VIP reserved, Premium/General standing */
+function needsSeats(){
+  var ev = state.event;
+  if (ev.seating === "reserved") return true;
+  if (ev.seating === "ga") return false;
+  return state.ticketType === "platinum" || state.ticketType === "vip";
+}
+var CATS = ["All","Concerts","Sports","Theatre","Comedy","Festivals","Business"];
+
+/* ---------------- state ---------------- */
+var state = {
+  screen:"home", event:EVENTS[0], ticketType:"premium", qty:2,
+  seats:[], promo:false, payMethod:"Card", signedIn:false,
+  myTickets:[
+    {code:"EG-77120",title:"Abu Dhabi Comedy Night",date:"Fri 8 Jan 2027 · 9:00 PM",
+     venue:"Etihad Arena, Yas Island",type:"VIP",seats:"D7, D8",status:"upcoming",grad:"g7"},
+    {code:"EG-65031",title:"Dubai T20 Clash: Falcons vs Royals",date:"Sun 13 Dec 2026 · 7:30 PM",
+     venue:"Dubai International Stadium",type:"General",seats:"J4, J5",status:"past",grad:"g4"}
+  ]
+};
+var seatAlert = null; /* {kind:"blocked"|"caution", orphans:[seatIds]} — orphan-seat warning */
+function ticketType(){ return TICKET_TYPES.filter(function(t){return t.id===state.ticketType;})[0]; }
+function totals(){
+  var t = ticketType(), sub = t.price * state.qty;
+  var discount = state.promo ? Math.round(sub * 0.10) : 0;
+  var fee = Math.round((sub - discount) * 0.05);
+  var vat = Math.round(fee * 0.05 * 100) / 100;
+  return {sub:sub, discount:discount, fee:fee, vat:vat, total:sub - discount + fee + vat};
+}
+/*__MORE__*/
+
+/* ---------------- views / tabs ---------------- */
+function showView(name){
+  $$(".view").forEach(function(v){ v.classList.toggle("on", v.id === "view-" + name); });
+  $$(".tab").forEach(function(t){ t.classList.toggle("on", t.dataset.view === name); });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+$$(".tab").forEach(function(t){ t.addEventListener("click", function(){ showView(t.dataset.view); }); });
+
+/* ---------------- customer screens + steps ---------------- */
+var STEPS = [
+  {id:"home",    title:"1 · Discover events", desc:"Search, category chips, city & date filters, featured row, event grid. Desktop: wide grid + top nav. Mobile: phone layout.",
+   notes:["Same catalogue on desktop web and mobile app","English + Arabic (RTL) — try the language toggle","Prices in AED/SAR/QAR/KWD/BHD/OMR — try the currency selector","Cards show thumbnail, date, venue, city, price-from and seating type (reserved / GA / mixed)","Featured row is admin-curated"]},
+  {id:"detail",  title:"2 · Event page", desc:"The landing page for one event: banner, date, venue map, line-up, ticket types, key info.",
+   notes:["Desktop: two columns with sticky booking panel. Mobile: single column, sticky Book Now","Hero banner, title, date/time, venue, seating type","Location map with address + directions","About, line-up — entered in English and Arabic by the admin","Ticket types with price, perks, availability, reserved vs GA","Age limit, gates, parking, and the organiser's refund policy for this event"]},
+  {id:"tickets", title:"3 · Choose ticket type", desc:"Ticket type and quantity first — this fixes the price band and the seat zone.",
+   notes:["Mixed by event: reserved types go to the seat map, GA types go straight to checkout","Type first, seats second (Ticketmaster / Platinumlist order)","Perks and remaining count per type, priced in the chosen currency","Quantity stepper, max per order configurable","10-minute hold timer starts here"]},
+  {id:"seats",   title:"4 · Select seats", desc:"Reserved events only — GA events skip this screen. Only the chosen type's zone is selectable.",
+   notes:["Desktop: seat map with sticky side summary. Mobile: stacked","Stage at top, zones coloured by ticket type","Available / selected / sold states + legend","Must pick exactly the ticket quantity",
+   "Orphan-seat rule: a pick that leaves a single empty seat between your seats (or next to a sold seat / aisle) is blocked with a warning and the seat is not selected — try 3 Premium tickets, pick F1 and F2, then try F4: F3 would be stranded, so F4 stays unselected","Best-available auto-pick for speed","Seat map stays left-to-right even in Arabic RTL — it mirrors the physical venue"]},
+  {id:"checkout",title:"5 · Checkout & pay", desc:"Attendee details, promo code, full price breakdown, card / Apple Pay / Google Pay.",
+   notes:["Desktop: form left, order summary right. Mobile: stacked","Guest checkout allowed — account created from email","Email + WhatsApp mobile both collected for ticket delivery","Charged in the chosen Gulf currency; fees and VAT shown before paying","Payment gateway still to be decided — methods shown are provisional"]},
+  {id:"confirm", title:"6 · E-ticket issued", desc:"Confirmation with QR e-ticket, delivered by email, in the app, and on WhatsApp.",
+   notes:["All three delivery channels fire on payment success","Unique QR per ticket — gate scans once","Add to Apple / Google Wallet","Booking reference for support"]},
+  {id:"mytickets",title:"7 · My Tickets", desc:"Upcoming and past tickets, transfer, download, view QR at the gate.",
+   notes:["Upcoming / past tabs","Transfer to a friend by mobile/email","Download PDF for offline use","Works offline once loaded — venue signal is unreliable"]}
+];
+function renderSteps(){
+  $("#stepList").innerHTML = STEPS.map(function(s){
+    return '<button class="step' + (state.screen===s.id ? " on" : "") + '" data-step="' + s.id + '">' +
+      '<span class="n">' + s.title.split(" ")[0] + '</span><span><b>' + s.title.slice(4) + '</b>' +
+      '<span>' + s.desc + '</span></span></button>';
+  }).join("");
+  $$("#stepList .step").forEach(function(b){
+    b.addEventListener("click", function(){ goScreen(b.dataset.step); });
+  });
+  var cur = STEPS.filter(function(s){ return s.id === state.screen; })[0];
+  $("#noteTitle").textContent = cur.title + " — what's on this screen";
+  $("#noteList").innerHTML = cur.notes.map(function(n){ return "<li>" + n + "</li>"; }).join("");
+}
+function goScreen(id){
+  if (id === "tickets") startHold();
+  if (id === "seats") renderSeats();
+  if (id === "checkout") renderCheckout();
+  if (id === "confirm" && !state.lastOrder) completeOrder(true);
+  state.screen = id;
+  $$(".screen").forEach(function(s){ s.classList.toggle("on", s.id === "scr-" + id); });
+  var scr = $("#scr-" + id); if (scr) scr.scrollTop = 0;
+  $$(".bottom-nav button[data-nav]").forEach(function(b){
+    b.classList.toggle("on", b.dataset.nav === id || (id !== "mytickets" && b.dataset.nav === "home" && !b.dataset.focusSearch));
+  });
+  renderSteps();
+}
+$$("[data-go]").forEach(function(b){ b.addEventListener("click", function(){ goScreen(b.dataset.go); }); });
+$$(".bottom-nav button[data-nav]").forEach(function(b){
+  b.addEventListener("click", function(){
+    goScreen(b.dataset.nav);
+    if (b.dataset.focusSearch) setTimeout(function(){ $("#searchInput").focus(); }, 60);
+  });
+});
+
+/* ---------------- hold timer ---------------- */
+var holdLeft = 600, holdInt = null;
+function startHold(){
+  if (holdInt) return;
+  holdLeft = 600; paintHold();
+  holdInt = setInterval(function(){
+    holdLeft--;
+    if (holdLeft <= 0){
+      holdLeft = 600;
+      toast("Hold expired — in the real app your seats would be released. Timer restarted for the wireframe.");
+    }
+    paintHold();
+  }, 1000);
+}
+function paintHold(){
+  var m = Math.floor(holdLeft/60), s = holdLeft % 60;
+  var txt = "⏱ " + m + ":" + (s < 10 ? "0" : "") + s + " hold";
+  $$("[data-hold]").forEach(function(el){ el.textContent = txt; });
+}
+
+/* ---------------- home / discovery ---------------- */
+var activeCat = "All";
+function coverHTML(ev, cls){
+    return '<div class="cover ' + ev.grad + '"><span class="big">' + ev.initials + '</span>' +
+    '<span class="tag">' + catName(ev.cat) + '</span></div>';
+}
+function renderHome(){
+  $("#catChips").innerHTML = CATS.map(function(c){
+    return '<button class="chip' + (c===activeCat ? " on" : "") + '" data-cat="' + c + '">' + catName(c) + '</button>';
+  }).join("");
+  $$("#catChips .chip").forEach(function(ch){
+    ch.addEventListener("click", function(){ activeCat = ch.dataset.cat; renderHome(); });
+  });
+  $("#featuredRow").innerHTML = EVENTS.filter(function(e){ return e.featured; }).map(function(ev){
+    return '<button class="feat" data-event="' + ev.id + '">' + coverHTML(ev) +
+      '<div class="feat-body"><b>' + ev.title + '</b>' +
+      '<div class="meta">' + ev.date + ' · ' + ev.time + '<br>' + ev.venue + ', ' + ev.city +
+      ' <span class="seat-badge' + (ev.seating==="ga" ? " ga" : "") + '">' + seatingLabel(ev) + '</span></div>' +
+      '<div class="price"><small>' + tx("from","From") + '</small> ' + aed(ev.from) + '</div></div></button>';
+  }).join("");
+
+  var q = $("#searchInput").value.trim().toLowerCase();
+  var city = $("#cityFilter").value, when = $("#dateFilter").value;
+  var list = EVENTS.filter(function(ev){
+    if (activeCat !== "All" && ev.cat !== activeCat) return false;
+    if (city && ev.city !== city) return false;
+    if (when && ev.when !== when) return false;
+    if (q && (ev.title + " " + ev.venue + " " + ev.lineup.join(" ")).toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+  $("#locLabel").textContent = city || tx("allUAE","All UAE");
+  $("#gridTitle").textContent = activeCat === "All" ? tx("allEvents","All events") : catName(activeCat);
+  $("#gridCount").textContent = list.length + " " + (list.length === 1 ? tx("eventSingular","event") : tx("eventPlural","events"));
+  $("#gridEmpty").hidden = list.length > 0;
+  $("#eventGrid").innerHTML = list.map(function(ev){
+    return '<button class="ev" data-event="' + ev.id + '">' + coverHTML(ev) +
+      '<div class="ev-body"><b>' + ev.title + '</b>' +
+      '<div class="meta">' + ev.date + '<br>' + ev.venue + ', ' + ev.city +
+      '<br><span class="seat-badge' + (ev.seating==="ga" ? " ga" : "") + '">' + seatingLabel(ev) + '</span></div>' +
+      '<div class="price"><small>' + tx("from","From") + '</small> ' + aed(ev.from) + '</div></div></button>';
+  }).join("");
+  $$("[data-event]").forEach(function(b){
+    b.addEventListener("click", function(){ openEvent(+b.dataset.event); });
+  });
+}
+["searchInput","cityFilter","dateFilter"].forEach(function(id){
+  $("#" + id).addEventListener("input", renderHome);
+  $("#" + id).addEventListener("change", renderHome);
+});
+$("#bellBtn").addEventListener("click", function(){
+  toast("Notifications: price drops, on-sale alerts, event reminders (mock).");
+});
+
+/* ---------------- event detail ---------------- */
+function openEvent(id){
+  state.event = EVENTS.filter(function(e){ return e.id === id; })[0];
+  state.seats = []; seatAlert = null;
+  renderDetail();
+  goScreen("detail");
+}
+function renderDetail(){
+  var ev = state.event;
+  var tixRows = TICKET_TYPES.map(function(t){
+    var low = t.left < 60;
+    var seatTag = ev.seating === "ga" || (ev.seating === "mixed" && t.id !== "platinum" && t.id !== "vip")
+      ? tx("gaTag","General admission — no assigned seat")
+      : tx("reservedTag","Reserved seat on the map");
+    return '<div class="tix-row"><span class="dot" style="background:' + t.color + '"></span>' +
+      '<div><b>' + typeName(t) + '</b><div class="meta">' + t.perks + '<br>' + seatTag + '</div></div>' +
+      '<div class="amt">' + aed(t.price) + '<small class="' + (low ? "low" : "") + '">' +
+      (low ? tx("onlyLeft","Only") + " " + t.left + " " + tx("available","left") : t.left + " " + tx("available","available")) + '</small></div></div>';
+  }).join("");
+  $("#detailBody").innerHTML =
+    '<div class="detail-layout">' +
+    '<section class="d-hero"><div class="cover detail-hero ' + ev.grad + '"><span class="big">' + ev.initials + '</span>' +
+      '<span class="tag">' + catName(ev.cat) + ' · ' + ev.city + '</span></div></section>' +
+    '<section class="d-title detail-title" style="padding:16px 0 0"><h2>' + ev.title + '</h2>' +
+      '<div class="meta">' + ev.date + ' · ' + ev.time + ' · ' + ev.venue + ', ' + ev.city +
+      ' <span class="seat-badge' + (ev.seating==="ga" ? " ga" : "") + '">' + seatingLabel(ev) + '</span></div>' +
+      '<div class="facts">' +
+        '<div class="fact"><span>' + tx("dateTime","Date &amp; time") + '</span><b>' + ev.date + '<br>' + ev.time + '</b></div>' +
+        '<div class="fact"><span>' + tx("gatesOpen","Gates open") + '</span><b>' + ev.gates + '</b></div>' +
+        '<div class="fact"><span>' + tx("venue","Venue") + '</span><b>' + ev.venue + '</b></div>' +
+        '<div class="fact"><span>' + tx("ticketsFrom","Tickets from") + '</span><b>' + aed(ev.from) + '</b></div>' +
+      '</div></section>' +
+    '<section class="d-about block"><h3>' + tx("about","About this event") + '</h3><p>' + ev.about + '</p></section>' +
+    '<section class="d-lineup block"><h3>' + tx("lineup","Line-up") + '</h3><div class="lineup">' +
+        ev.lineup.map(function(l){ return "<span>" + l + "</span>"; }).join("") + '</div></section>' +
+    '<section class="d-location block"><h3>' + tx("location","Location") + '</h3><div class="map-ph">' +
+        '<svg viewBox="0 0 360 150" aria-label="Map placeholder">' +
+          '<rect width="360" height="150" fill="var(--panel2)"/>' +
+          '<g stroke="var(--line)" stroke-width="9"><path d="M0 45 H360"/><path d="M0 105 H360"/>' +
+          '<path d="M80 0 V150"/><path d="M200 0 V150"/><path d="M305 0 V150"/></g>' +
+          '<g stroke="var(--accent)" stroke-width="3" stroke-dasharray="7 6" fill="none">' +
+          '<path d="M20 132 H200 V78"/></g>' +
+          '<circle cx="200" cy="70" r="17" fill="var(--coral)"/>' +
+          '<text x="200" y="76" text-anchor="middle" font-size="15" fill="#fff" font-weight="800">⌖</text>' +
+          '<text x="200" y="34" text-anchor="middle" font-size="11" fill="var(--muted)" font-weight="700">MAP PLACEHOLDER</text>' +
+        '</svg>' +
+        '<div class="map-foot"><div class="meta"><b style="color:var(--ink)">' + ev.venue + '</b><br>' + ev.address + '</div>' +
+        '<button class="btn ghost small" data-toast="Opens Google / Apple Maps directions (mock)">' + tx("directions","Directions") + '</button></div>' +
+      '</div></section>' +
+    '<aside class="d-side">' +
+      '<section class="d-tickets block"><h3 style="margin-top:0">' + tx("ticketTypes","Ticket types") + '</h3>' +
+      '<div class="tix-table">' + tixRows + '</div></section>' +
+      '<div class="d-cta sticky-cta"><div class="from">' + tx("ticketsFrom","Tickets from") + '<b>' + aed(ev.from) + '</b></div>' +
+        '<button class="btn coral" id="bookNowBtn">' + tx("bookNow","Book now") + '</button></div>' +
+    '</aside>' +
+    '<section class="d-info block"><h3>' + tx("importantInfo","Important information") + '</h3><ul class="info-list">' +
+        '<li><b>' + tx("ageLimit","Age limit") + '</b><span>' + ev.age + '</span></li>' +
+        '<li><b>' + tx("gatesOpen","Gates open") + '</b><span>' + ev.gates + '</span></li>' +
+        '<li><b>' + tx("parking","Parking") + '</b><span>' + ev.parking + '</span></li>' +
+        '<li><b>' + tx("refundPolicy","Refund policy") + '</b><span>' + ev.refund + '</span></li>' +
+        '<li><b>' + tx("entry","Entry") + '</b><span>' + tx("entryText","Mobile ticket only — QR code in My Tickets, no printout needed") + '</span></li>' +
+      '</ul></section>' +
+    '<section class="d-organiser block" style="padding-bottom:26px"><h3>' + tx("organiser","Organiser") + '</h3>' +
+      '<div class="org"><div class="avatar">' + ev.organiser.charAt(0) + '</div>' +
+        '<div><b>' + ev.organiser + '</b><div class="meta">' + tx("verifiedOrganiser","Verified organiser") + '</div></div>' +
+        '<button class="btn ghost small" style="margin-inline-start:auto" data-toast="Following organiser — on-sale alerts on (mock)">' + tx("follow","Follow") + '</button></div></section>' +
+    '</div>';
+  $("#bookNowBtn").addEventListener("click", function(){ renderTickets(); goScreen("tickets"); });
+  bindToasts($("#detailBody"));
+}
+$("#shareBtn").addEventListener("click", function(){
+  toast("Share sheet: WhatsApp, copy link, more (mock).");
+});
+function bindToasts(root){
+  $$("[data-toast]", root).forEach(function(b){
+    if (b.dataset.bound) return; b.dataset.bound = "1";
+    b.addEventListener("click", function(){ toast(b.dataset.toast); });
+  });
+}
+
+/* ---------------- ticket selection ---------------- */
+function summaryHTML(showFees){
+  var t = ticketType(), tot = totals();
+  var html = '<div class="line"><span>' + typeName(t) + ' × ' + state.qty + ' — ' + state.event.title.split("—")[0].trim() + '</span><span>' + aed(tot.sub) + '</span></div>';
+  if (needsSeats() && state.seats.length)
+    html += '<div class="line"><span>' + tx("seats","Seats") + '</span><span>' + state.seats.slice().sort().join(", ") + '</span></div>';
+  if (!needsSeats())
+    html += '<div class="line"><span>' + tx("ga","General admission") + '</span><span>× ' + state.qty + '</span></div>';
+  if (tot.discount)
+    html += '<div class="line"><span>' + tx("promoLine","Promo WELCOME10 (−10%)") + '</span><span>−' + aed(tot.discount) + '</span></div>';
+  if (showFees){
+    html += '<div class="line"><span>' + tx("serviceFee","Service fee (5%)") + '</span><span>' + aed(tot.fee) + '</span></div>' +
+            '<div class="line"><span>' + tx("vatFee","VAT on service fee (5%)") + '</span><span>' + aed(tot.vat) + '</span></div>';
+  } else {
+    html += '<div class="line"><span>' + tx("serviceFee","Service fee") + ' + VAT</span><span>' + tx("feesAtCheckout","shown at checkout") + '</span></div>';
+  }
+  html += '<div class="line total"><span>' + tx("total","Total") + '</span><span>' + aed(showFees ? tot.total : tot.sub - tot.discount) + '</span></div>';
+  return html;
+}
+function renderTickets(){
+  $("#ticketIntro").textContent = needsSeats()
+    ? (LANG === "ar" ? "الخطوة ١ — اختر نوع التذكرة أولاً، ثم اختر مقاعدك داخل منطقة هذا النوع."
+                     : "Step 1 — pick a ticket type first. Your seats are then chosen inside that type's zone, so price and view always match.")
+    : (LANG === "ar" ? "الخطوة ١ — اختر نوع التذكرة والعدد. هذا النوع دخول عام، بدون مقعد محدد، فتنتقل مباشرة لإتمام الشراء."
+                     : "Step 1 — pick a ticket type and quantity. This type is general admission (no assigned seat), so you go straight to checkout.");
+  $("#ticketOptions").innerHTML = TICKET_TYPES.map(function(t){
+    return '<button class="sel-card' + (t.id===state.ticketType ? " on" : "") + '" data-tt="' + t.id + '">' +
+      '<span class="row"><span class="dot" style="background:' + t.color + '"></span><b>' + typeName(t) + '</b>' +
+      '<span class="amt">' + aed(t.price) + '</span></span>' +
+      '<p>' + t.perks + ' · ' + (t.left < 60 ? "<b style='color:var(--coral)'>Only " + t.left + " left</b>" : t.left + " available") + '</p></button>';
+  }).join("");
+  $$("#ticketOptions .sel-card").forEach(function(b){
+    b.addEventListener("click", function(){
+      if (state.ticketType !== b.dataset.tt){ state.seats = []; seatAlert = null; }
+      state.ticketType = b.dataset.tt; renderTickets();
+    });
+  });
+  $("#qtyOut").textContent = state.qty;
+  $("#ticketSummary").innerHTML = summaryHTML(false);
+  $("#toSeatsBtn").textContent = needsSeats()
+    ? tx("continueSeats","Continue to seat selection →")
+    : tx("continueCheckout","Continue to checkout →");
+}
+$("#qtyMinus").addEventListener("click", function(){
+  if (state.qty > 1){ state.qty--; state.seats = state.seats.slice(0, state.qty); seatAlert = null; renderTickets(); }
+});
+$("#qtyPlus").addEventListener("click", function(){
+  if (state.qty < 8){ state.qty++; seatAlert = null; renderTickets(); }
+  else toast("Maximum 8 tickets per order (anti-scalping rule, configurable in admin).");
+});
+$("#toSeatsBtn").addEventListener("click", function(){ goScreen(needsSeats() ? "seats" : "checkout"); });
+
+/* ---------------- seat map ---------------- */
+var ZONES = [
+  {type:"platinum", rows:["A","B"]},
+  {type:"vip",      rows:["C","D","E"]},
+  {type:"premium",  rows:["F","G","H"]},
+  {type:"general",  rows:["I","J","K","L"]}
+];
+var SEATS_PER_ROW = 10;
+function isSold(row, num){
+  var seed = row.charCodeAt(0) * 31 + num * 17;
+  return seed % 5 === 0 || seed % 7 === 0;
+}
+/* Orphan-seat rule: a single available seat stranded between selected seats,
+   or between a selected seat and a sold seat / aisle / row end, in the active
+   zone. Singles stranded only by sold seats/aisles already existed, so they
+   are not counted. A pick is blocked when the stranded singles outnumber the
+   tickets still to pick — i.e. they can no longer all be filled. */
+function orphanSeats(selected){
+  var zone = ZONES.filter(function(z){ return z.type === state.ticketType; })[0];
+  if (!zone) return [];
+  var picked = {};
+  selected.forEach(function(id){ picked[id] = true; });
+  var orphans = [];
+  zone.rows.forEach(function(row){
+    [[1,5],[6,10]].forEach(function(seg){ /* aisle sits between seats 5 and 6 */
+      var run = [];
+      function flush(){
+        if (run.length === 1){
+          var n = run[0];
+          var leftSel = n > seg[0] && picked[row + (n - 1)];
+          var rightSel = n < seg[1] && picked[row + (n + 1)];
+          if (leftSel || rightSel) orphans.push(row + n);
+        }
+        run = [];
+      }
+      for (var n = seg[0]; n <= seg[1]; n++){
+        if (isSold(row, n) || picked[row + n]) flush();
+        else run.push(n);
+      }
+      flush();
+    });
+  });
+  return orphans;
+}
+function orphanMessage(orphans, kind){
+  var list = orphans.join(", "), many = orphans.length > 1;
+  if (LANG === "ar") return kind === "caution"
+    ? "⚠ المقعد " + list + " أصبح وحيداً الآن — اختره مجدداً أو عدّل مقاعدك حتى لا يبقى مقعد واحد فارغاً."
+    : "⚠ يرجى عدم ترك مقعد واحد فارغاً بين مقاعدك — المقعد " + list + " سيبقى وحيداً. يرجى اختيار مقاعد متجاورة حتى لا يبقى مقعد واحد فارغاً.";
+  return kind === "caution"
+    ? "⚠ Seat " + list + " is now left on its own — pick it again or adjust your seats so no single seat is left empty."
+    : "⚠ Please don't leave a single seat empty between your seats — " +
+      (many ? "seats " : "seat ") + list + (many ? " would" : " would") +
+      " be left on its own. Please choose seats together so no single seat is left empty.";
+}
+function renderSeats(){
+  var t = ticketType();
+  var currentOrphans = orphanSeats(state.seats);
+  var complete = state.seats.length === state.qty;
+  var alert = seatAlert;
+  if (!alert && complete && currentOrphans.length)
+    alert = {kind:"blocked", orphans:currentOrphans};
+  var orphanSet = {};
+  if (alert) alert.orphans.forEach(function(id){ orphanSet[id] = true; });
+  var alertEl = $("#seatAlert");
+  if (alert){ alertEl.textContent = orphanMessage(alert.orphans, alert.kind); alertEl.classList.add("on"); }
+  else { alertEl.textContent = ""; alertEl.classList.remove("on"); }
+  $("#seatIntro").innerHTML = LANG === "ar"
+    ? "الخطوة ٢ — اختر <b style='color:var(--ink)'>" + state.qty + " مقاعد</b> في منطقة <b style='color:" + t.color + "'>" + typeName(t) + "</b> (" + aed(t.price) + ")."
+    : "Step 2 — choose <b style='color:var(--ink)'>" + state.qty +
+      " seat" + (state.qty > 1 ? "s" : "") + "</b> in the <b style='color:" + t.color + "'>" +
+      t.name + "</b> zone (" + aed(t.price) + " each).";
+  $("#seatLegend").innerHTML =
+    TICKET_TYPES.map(function(x){
+      return '<span><i style="border-color:' + x.color + ';background:color-mix(in srgb,' + x.color + ' 18%,white)"></i>' + typeName(x) + '</span>';
+    }).join("") +
+    '<span><i style="border-color:var(--ink);background:var(--ink)"></i>' + tx("selected","Selected") + '</span>' +
+    '<span><i style="border-color:var(--line);background:var(--panel2)"></i>' + tx("sold","Sold") + '</span>';
+
+  var html = "";
+  ZONES.forEach(function(zone){
+    var zt = TICKET_TYPES.filter(function(x){ return x.id === zone.type; })[0];
+    var active = zone.type === state.ticketType;
+    html += '<div class="zone-label"><span style="color:' + (active ? zt.color : "var(--muted)") + '">' +
+      typeName(zt) + ' ' + tx("zone","zone") + '</span><span>' + aed(zt.price) + '</span></div>';
+    zone.rows.forEach(function(row){
+      html += '<div class="seat-row"><span class="row-lab">' + row + '</span>';
+      for (var n = 1; n <= SEATS_PER_ROW; n++){
+        if (n === 6) html += '<span class="aisle"></span>';
+        var id = row + n, sold = isSold(row, n), picked = state.seats.indexOf(id) !== -1;
+        var cls = "seat" + (sold ? " sold" : "") + (!active && !sold ? " dim" : "") + (picked ? " picked" : "") +
+          (orphanSet[id] && !picked && !sold ? " orphan" : "");
+        var style = picked
+          ? 'background:var(--ink);border-color:var(--ink)'
+          : 'border-color:' + zt.color + ';color:' + zt.color +
+            ';background:color-mix(in srgb,' + zt.color + ' 14%,white)';
+        html += '<button class="' + cls + '" style="' + style + '" data-seat="' + id + '"' +
+          ((sold || !active) ? " disabled" : "") + ' aria-pressed="' + (picked ? "true" : "false") +
+          '" aria-label="Seat ' + id + (sold ? " sold" : picked ? " selected" : orphanSet[id] ? " — would be left on its own" : "") + '">' +
+          (sold ? "×" : n) + '</button>';
+      }
+      html += '<span class="row-lab">' + row + '</span></div>';
+    });
+  });
+  $("#seatMap").innerHTML = html;
+  $$("#seatMap .seat:not([disabled])").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.dataset.seat, i = state.seats.indexOf(id);
+      if (i !== -1){
+        state.seats.splice(i, 1);
+        var left = orphanSeats(state.seats);
+        seatAlert = (left.length && state.seats.length >= 2)
+          ? {kind:"caution", orphans:left} : null;
+        if (seatAlert) toast(orphanMessage(left, "caution"), 4600);
+      } else if (state.seats.length >= state.qty){
+        toast("You have " + state.qty + " ticket" + (state.qty>1?"s":"") + " — tap a selected seat to swap it.");
+      } else {
+        var proposed = state.seats.concat(id);
+        var orphans = orphanSeats(proposed);
+        var remaining = state.qty - proposed.length;
+        if (orphans.length > remaining){
+          /* Blocked: this seat is NOT selected, and the stranded seat is highlighted. */
+          seatAlert = {kind:"blocked", orphans:orphans};
+          toast(orphanMessage(orphans, "blocked"), 5600);
+        } else {
+          state.seats = proposed;
+          seatAlert = null;
+        }
+      }
+      renderSeats();
+    });
+  });
+  $("#seatSummary").innerHTML = summaryHTML(false) +
+    '<div class="line"><span>' + tx("selected","Selected") + '</span><span>' + state.seats.length + " " + tx("of","of") + " " + state.qty + '</span></div>';
+  $("#toCheckoutBtn").disabled = !complete || currentOrphans.length > 0;
+  $("#toCheckoutBtn").textContent = complete && currentOrphans.length
+    ? (LANG === "ar" ? "عدّل المقاعد — مقعد واحد فارغ" : "Adjust seats — a single seat is left empty")
+    : complete
+    ? tx("continueCheckout","Continue to checkout →")
+    : (LANG === "ar" ? "اختر " + (state.qty - state.seats.length) + " مقاعد أخرى"
+                     : "Select " + (state.qty - state.seats.length) + " more seat" + (state.qty - state.seats.length > 1 ? "s" : ""));
+}
+$("#bestBtn").addEventListener("click", function(){
+  var zone = ZONES.filter(function(z){ return z.type === state.ticketType; })[0];
+  var best = null, bestClean = null;
+  zone.rows.forEach(function(row){
+    for (var start = 1; start + state.qty - 1 <= SEATS_PER_ROW; start++){
+      var block = [], ok = true;
+      for (var n = start; n < start + state.qty; n++){
+        if (isSold(row, n)) { ok = false; break; }
+        block.push(row + n);
+      }
+      if (!ok) continue;
+      var centreDist = Math.abs((start + (state.qty - 1) / 2) - 5.5);
+      if (!best || centreDist < best.dist) best = {seats:block, dist:centreDist};
+      if (!orphanSeats(block).length && (!bestClean || centreDist < bestClean.dist))
+        bestClean = {seats:block, dist:centreDist};
+    }
+  });
+  var chosenBlock = bestClean || best;
+  if (chosenBlock){
+    state.seats = chosenBlock.seats;
+    var leftOrphans = orphanSeats(state.seats);
+    seatAlert = leftOrphans.length ? {kind:"blocked", orphans:leftOrphans} : null;
+    renderSeats();
+    if (seatAlert) toast(orphanMessage(leftOrphans, "blocked"), 5600);
+    else toast("Best available picked: " + chosenBlock.seats.join(", "));
+  }
+  else toast("No block of " + state.qty + " together in this zone — pick seats individually.");
+});
+$("#toCheckoutBtn").addEventListener("click", function(){ goScreen("checkout"); });
+
+/* ---------------- checkout / confirmation ---------------- */
+function renderCheckout(){
+  $("#checkoutSummary").innerHTML = summaryHTML(true);
+  $("#ckBack").dataset.go = needsSeats() ? "seats" : "tickets";
+  $("#fxNote").textContent = CURRENCY === "AED"
+    ? (LANG === "ar" ? "الأسعار بالدرهم الإماراتي." : "Prices in AED. Switch currency above to see Gulf pricing.")
+    : (LANG === "ar" ? "ستُخصم القيمة بعملة " + CURRENCY + " (سعر صرف توضيحي في النموذج)."
+                     : "You will be charged in " + CURRENCY + ". Sample FX rate shown — final per-currency prices are set in admin.");
+  $("#payBtn").textContent = tx("pay","Pay") + " " + aed(totals().total) + " " + tx("withWord","with") + " " + state.payMethod;
+}
+$$("#payOptions .pay-opt").forEach(function(b){
+  b.addEventListener("click", function(){
+    state.payMethod = b.dataset.pay;
+    $$("#payOptions .pay-opt").forEach(function(x){ x.classList.toggle("on", x === b); });
+    renderCheckout();
+  });
+});
+$("#promoBtn").addEventListener("click", function(){
+  var code = $("#promoInput").value.trim().toUpperCase();
+  if (code === "WELCOME10"){ state.promo = true; toast("WELCOME10 applied — 10% off tickets."); }
+  else { state.promo = false; toast("That code is not valid for this event."); }
+  renderCheckout();
+});
+function qrSVG(seedText){
+  var cells = "", seed = 0;
+  for (var i = 0; i < seedText.length; i++) seed = (seed * 31 + seedText.charCodeAt(i)) >>> 0;
+  function rnd(){ seed = (seed * 1103515245 + 12345) >>> 0; return seed / 4294967296; }
+  for (var y = 0; y < 21; y++) for (var x = 0; x < 21; x++){
+    var finder = (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13);
+    var on;
+    if (finder){
+      var fx = x > 13 ? x - 14 : x, fy = y > 13 ? y - 14 : y;
+      on = fx === 0 || fx === 6 || fy === 0 || fy === 6 || (fx > 1 && fx < 5 && fy > 1 && fy < 5);
+    } else on = rnd() > 0.52;
+    if (on) cells += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>';
+  }
+  return '<svg viewBox="0 0 21 21" fill="#14142a" aria-label="QR code placeholder">' + cells + '</svg>';
+}
+function eTicketHTML(order){
+  var ev = order.event;
+  return '<div class="eticket"><div class="eticket-head ' + ev.grad + '"><b>' + ev.title + '</b>' +
+    '<span>' + ev.date + ' · ' + ev.time + ' · ' + ev.venue + ', ' + ev.city + '</span></div>' +
+    '<div class="eticket-body"><div class="kv">' +
+      '<div><span>' + tx("ticketType","Ticket type") + '</span><b>' + order.typeName + ' × ' + order.qty + '</b></div>' +
+      '<div><span>' + tx("seats","Seats") + '</span><b>' + order.seats.join(", ") + '</b></div>' +
+      '<div><span>' + tx("name","Name") + '</span><b>' + order.name + '</b></div>' +
+      '<div><span>' + tx("bookingRef","Booking ref") + '</span><b>' + order.code + '</b></div>' +
+      '<div><span>' + tx("gatesOpen","Gates open") + '</span><b>' + ev.gates + '</b></div>' +
+      '<div><span>' + tx("paid","Paid") + '</span><b>' + aed(order.total) + ' · ' + order.payMethod + '</b></div>' +
+    '</div><div class="perf"><div class="qr">' + qrSVG(order.code) + '</div>' +
+    '<div class="meta">' + tx("showQr","Show this QR at the gate") + ' · ' + order.code + '</div></div></div></div>';
+}
+function completeOrder(silent){
+  var code = "EG-" + Math.floor(10000 + Math.random() * 89999);
+  if (needsSeats() && !state.seats.length) state.seats = ["G5","G6"].slice(0, state.qty);
+  var seatList = needsSeats() ? state.seats.slice().sort()
+    : [tx("ga","General admission") + " × " + state.qty];
+  state.lastOrder = {
+    code:code, event:state.event, typeName:typeName(ticketType()), qty:state.qty,
+    seats:seatList, name:$("#ckName").value || "Guest",
+    total:totals().total, payMethod:state.payMethod
+  };
+  $("#confirmSub").textContent = LANG === "ar"
+    ? "الطلب " + code + " · أُرسلت التذكرة إلى بريدك وواتساب، وحُفظت في التطبيق."
+    : "Order " + code + " · ticket sent to " + ($("#ckEmail").value || "your email") +
+      ", saved in the app, and sent on WhatsApp to " + ($("#ckPhone").value || "your mobile") + ".";
+  $("#confirmTicket").innerHTML = eTicketHTML(state.lastOrder);
+  state.myTickets.unshift({
+    code:code, title:state.event.title, date:state.event.date + " · " + state.event.time,
+    venue:state.event.venue + ", " + state.event.city, type:typeName(ticketType()),
+    seats:seatList.join(", "), status:"upcoming", grad:state.event.grad
+  });
+  renderMyTickets("upcoming");
+  if (!silent) toast("Payment successful (mock) — ticket sent by email, app and WhatsApp.");
+}
+$("#payBtn").addEventListener("click", function(){
+  if (!$("#ckName").value.trim() || $("#ckEmail").value.indexOf("@") === -1 || $("#ckPhone").value.trim().length < 7){
+    toast("Please add name, a valid email and a WhatsApp mobile — the ticket is delivered to all three.");
+    return;
+  }
+  var btn = $("#payBtn");
+  btn.disabled = true; btn.textContent = "Processing payment…";
+  setTimeout(function(){
+    btn.disabled = false;
+    completeOrder(false);
+    goScreen("confirm");
+    renderCheckout();
+  }, 900);
+});
+
+/* ---------------- my tickets ---------------- */
+var ticketSeg = "upcoming";
+function renderMyTickets(seg){
+  ticketSeg = seg || ticketSeg;
+  $$("#ticketSeg button").forEach(function(b){ b.classList.toggle("on", b.dataset.seg === ticketSeg); });
+  var list = state.myTickets.filter(function(t){ return t.status === ticketSeg; });
+  $("#myTicketList").innerHTML = list.length ? list.map(function(t){
+    return '<div class="my-tix"><div class="row"><div style="flex:1;min-width:0"><b>' + t.title + '</b>' +
+      '<div class="meta">' + t.date + '<br>' + t.venue + '<br>' + t.type + ' · Seats ' + t.seats +
+      ' · Ref ' + t.code + '</div></div>' +
+      '<span class="badge ' + (t.status === "upcoming" ? "green" : "grey") + '">' +
+      (t.status === "upcoming" ? tx("valid","Valid") : tx("used","Used")) + '</span></div>' +
+      (t.status === "upcoming"
+        ? '<div class="acts"><button class="btn small" data-tix-qr="' + t.code + '">' + tx("viewQr","View QR") + '</button>' +
+          '<button class="btn ghost small" data-toast="Transfer: enter friend\'s mobile or email — ticket moves to their account (mock)">' + tx("transfer","Transfer") + '</button>' +
+          '<button class="btn ghost small" data-toast="Ticket resent by email + WhatsApp (mock)">↻ Email / WhatsApp</button></div>'
+        : '<div class="acts"><button class="btn ghost small" data-toast="Receipt downloaded (mock)">' + tx("receipt","Receipt") + '</button>' +
+          '<button class="btn ghost small" data-toast="Rate this event (mock)">' + tx("rateEvent","Rate event") + '</button></div>') +
+      '</div>';
+  }).join("") : '<div class="empty">No ' + ticketSeg + ' tickets yet.</div>';
+  bindToasts($("#myTicketList"));
+  $$("[data-tix-qr]").forEach(function(b){
+    b.addEventListener("click", function(){ toast("QR for " + b.dataset.tixQr + " — full-screen, max brightness at the gate (mock)."); });
+  });
+}
+$$("#ticketSeg button").forEach(function(b){
+  b.addEventListener("click", function(){ renderMyTickets(b.dataset.seg); });
+});
+
+/* ---------------- auth ---------------- */
+function openAuth(){ $("#authModal").classList.add("on"); }
+function closeAuth(){ $("#authModal").classList.remove("on"); }
+["profileBtn","profileBtn2","navProfile"].forEach(function(id){
+  $("#" + id).addEventListener("click", openAuth);
+});
+$("#authClose").addEventListener("click", closeAuth);
+$("#authModal").addEventListener("click", function(e){ if (e.target === this) closeAuth(); });
+$$("#authSeg button").forEach(function(b){
+  b.addEventListener("click", function(){
+    $$("#authSeg button").forEach(function(x){ x.classList.toggle("on", x === b); });
+    $("#authOtp").hidden = b.dataset.auth !== "otp";
+    $("#authEmail").hidden = b.dataset.auth !== "email";
+  });
+});
+var otpSent = false;
+$("#otpBtn").addEventListener("click", function(){
+  if (!otpSent){
+    otpSent = true; $("#otpBlock").hidden = false;
+    this.textContent = "Verify & sign in";
+    toast("OTP sent by SMS/WhatsApp (mock — any 4 digits work).");
+  } else {
+    state.signedIn = true; closeAuth();
+    toast("Signed in with mobile OTP (mock). Your tickets are synced.");
+  }
+});
+$("#emailBtn").addEventListener("click", function(){
+  state.signedIn = true; closeAuth(); toast("Signed in with email (mock).");
+});
+$("#signupLink").addEventListener("click", function(e){
+  e.preventDefault();
+  $("#authTitle").textContent = "Create your account";
+  toast("Sign-up: name, email/mobile, password — or just OTP, no password at all.");
+});
+$("#guestBtn").addEventListener("click", function(){
+  closeAuth(); toast("Continuing as guest — account can be created from the ticket email.");
+});
+
+/* ---------------- admin ---------------- */
+var ADMIN_SCREENS = [
+  ["dashboard","▦","Dashboard"],["events","🎫","Events"],["venues","📍","Venues"],
+  ["orders","🧾","Bookings & orders"],["users","👥","Users & roles"],
+  ["reports","📊","Reports & payouts"],["checkin","⌖","Check-in scanning"]
+];
+$("#adminSidebar").innerHTML += ADMIN_SCREENS.map(function(s){
+  return '<button class="side-btn' + (s[0]==="dashboard" ? " on" : "") + '" data-adm="' + s[0] + '">' +
+    '<span>' + s[1] + '</span>' + s[2] + '</button>';
+}).join("");
+function showAdmin(id){
+  $$(".admin-screen").forEach(function(s){ s.classList.toggle("on", s.id === "adm-" + id); });
+  var parent = (id === "event-detail" || id === "eventform") ? "events"
+             : id === "venue-detail" ? "venues" : id;
+  $$(".side-btn").forEach(function(b){ b.classList.toggle("on", b.dataset.adm === parent); });
+  var main = $(".admin-main"); if (main) main.scrollTop = 0;
+}
+$$(".side-btn").forEach(function(b){ b.addEventListener("click", function(){ showAdmin(b.dataset.adm); }); });
+document.addEventListener("click", function(e){
+  var go = e.target.closest("[data-adm-go]");
+  if (go){ showAdmin(go.dataset.admGo); return; }
+  var oe = e.target.closest("[data-open-event]");
+  if (oe){ openAdminEvent(+oe.dataset.openEvent, oe.dataset.openTab || "overview"); return; }
+  var ov = e.target.closest("[data-open-venue]");
+  if (ov){ openAdminVenue(+ov.dataset.openVenue, ov.dataset.openTab || "seatmap"); }
+});
+$("#eventForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  toast("Event published (mock) — it now appears in the customer app listing.");
+  showAdmin("events");
+});
+
+var ADM_EVENTS = EVENTS.map(function(ev, i){
+  return {idx:i, ev:ev, title:ev.title, date:ev.date, city:ev.city, venue:ev.venue, seating:ev.seating,
+    sold:[1458,864,2210,9320,640,1180,1540,980][i], total:[2000,1200,4000,10000,900,1500,2000,2500][i],
+    status:["On sale","On sale","On sale","On sale","On sale","Draft","Sold out","On sale"][i]};
+});
+function statusBadge(s){
+  var cls = s === "On sale" || s === "Confirmed" || s === "Active" ? "green"
+    : s === "Draft" ? "grey" : s === "Sold out" || s === "Refunded" ? "amber"
+    : s === "Cancelled" ? "red" : "blue";
+  return '<span class="badge ' + cls + '">' + s + '</span>';
+}
+function renderAdmEvents(){
+  var q = $("#admEventSearch").value.toLowerCase(), st = $("#admEventStatus").value;
+  var rows = ADM_EVENTS.filter(function(e){
+    return (!st || e.status === st) && e.title.toLowerCase().indexOf(q) !== -1;
+  });
+  $("#admEventRows").innerHTML = rows.length ? rows.map(function(e){
+    return '<tr><td><b>' + e.title + '</b><br><span style="color:var(--muted);font-size:12px">' + e.venue + ' · ' +
+      (e.seating === "ga" ? "General admission" : e.seating === "mixed" ? "Mixed seating" : "Reserved seating") + '</span></td>' +
+      '<td class="hide-m">' + e.date + '</td>' +
+      '<td class="hide-m">' + e.city + '</td><td>' + e.sold.toLocaleString() + " / " + e.total.toLocaleString() + '</td>' +
+      '<td>' + statusBadge(e.status) + '</td>' +
+      '<td style="white-space:nowrap"><button class="row-btn" data-open-event="' + e.idx + '"><b>Open ›</b></button> ' +
+      '<button class="row-btn" data-open-event="' + e.idx + '" data-open-tab="tickets">Tickets</button> ' +
+      '<button class="row-btn" data-open-event="' + e.idx + '" data-open-tab="seating">Seating</button></td></tr>';
+  }).join("") : '<tr><td colspan="6" style="color:var(--muted)">No events match.</td></tr>';
+  $("#dashEvents").innerHTML = ADM_EVENTS.slice(0,5).map(function(e, i){
+    return '<tr><td><button class="row-btn" data-open-event="' + e.idx + '" style="border:none;padding:4px 0;text-align:left"><b>' + e.title + ' ›</b></button></td><td class="hide-m">' + e.date + '</td>' +
+      '<td class="hide-m">' + EVENTS[i].venue + '</td>' +
+      '<td>' + Math.round(e.sold / e.total * 100) + '% sold</td><td>' + statusBadge(e.status) + '</td></tr>';
+  }).join("");
+}
+$("#admEventSearch").addEventListener("input", renderAdmEvents);
+$("#admEventStatus").addEventListener("change", renderAdmEvents);
+
+var ORDERS = [
+  {id:"EG-88412",name:"Ahmed Al Mansoori",email:"ahmed@example.com",event:"Dubai Beats Live",seats:"G5, G6",amt:628.95,status:"Confirmed"},
+  {id:"EG-88409",name:"Priya Nair",email:"priya@example.com",event:"Swan Lake",seats:"C3, C4",amt:943.50,status:"Confirmed"},
+  {id:"EG-88397",name:"Omar Haddad",email:"omar@example.com",event:"Abu Dhabi Comedy Night",seats:"D7, D8",amt:943.50,status:"Confirmed"},
+  {id:"EG-88380",name:"Fatima Khan",email:"fatima@example.com",event:"Dubai T20 Clash",seats:"J4–J7",amt:315.00,status:"Refunded"},
+  {id:"EG-88371",name:"John Mathew",email:"john@example.com",event:"Desert Rock Festival",seats:"GA ×4",amt:1466.40,status:"Confirmed"},
+  {id:"EG-88355",name:"Layla Ibrahim",email:"layla@example.com",event:"Yas Island EDM Night",seats:"GA ×2",amt:481.00,status:"Cancelled"}
+];
+function renderOrders(){
+  var q = $("#orderSearch").value.toLowerCase(), st = $("#orderStatus").value;
+  var rows = ORDERS.filter(function(o){
+    return (!st || o.status === st) &&
+      (o.id + " " + o.name + " " + o.email + " " + o.event).toLowerCase().indexOf(q) !== -1;
+  });
+  $("#orderRows").innerHTML = rows.length ? rows.map(function(o){
+    var idx = ORDERS.indexOf(o);
+    return '<tr><td><b>' + o.id + '</b></td><td>' + o.name + '<br><span style="color:var(--muted);font-size:12px">' + o.email + '</span></td>' +
+      '<td class="hide-m">' + o.event + '</td><td class="hide-m">' + o.seats + '</td>' +
+      '<td>' + aed(o.amt) + '</td><td>' + statusBadge(o.status) + '</td>' +
+      '<td style="white-space:nowrap">' +
+      (o.status === "Confirmed"
+        ? '<button class="row-btn" data-resend="' + idx + '">Resend ticket</button> ' +
+          '<button class="row-btn danger" data-refund="' + idx + '">Refund</button>'
+        : '<button class="row-btn" data-toast="Order timeline and payment log (mock)">History</button>') +
+      '</td></tr>';
+  }).join("") : '<tr><td colspan="7" style="color:var(--muted)">No orders match.</td></tr>';
+  $$("[data-refund]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var o = ORDERS[+b.dataset.refund];
+      o.status = "Refunded"; renderOrders();
+      toast("Order " + o.id + " refunded to original payment method per the organiser policy; customer notified by email + WhatsApp (mock).");
+    });
+  });
+  $$("[data-resend]").forEach(function(b){
+    b.addEventListener("click", function(){
+      toast("Ticket resent to " + ORDERS[+b.dataset.resend].email + " and on WhatsApp (mock).");
+    });
+  });
+  bindToasts($("#orderRows"));
+}
+$("#orderSearch").addEventListener("input", renderOrders);
+$("#orderStatus").addEventListener("change", renderOrders);
+
+var USERS = [
+  {name:"Ahmed Al Mansoori",contact:"ahmed@example.com · +971 50…4567",role:"Customer",orders:6,status:"Active"},
+  {name:"Priya Nair",contact:"priya@example.com",role:"Customer",orders:3,status:"Active"},
+  {name:"Desert Events LLC",contact:"ops@desertevents.example",role:"Organiser",orders:"14 events",status:"Active"},
+  {name:"Yas Entertainment",contact:"events@yas.example",role:"Organiser",orders:"9 events",status:"Active"},
+  {name:"New Promoter Co",contact:"hello@newpromoter.example",role:"Organiser (record)",orders:"—",status:"Active"},
+  {name:"Sara (Support)",contact:"sara@eventgo.example",role:"Support",orders:"—",status:"Active"},
+  {name:"Gate Team — Arena",contact:"gate@eventgo.example",role:"Gate staff",orders:"—",status:"Active"}
+];
+$("#userRows").innerHTML = USERS.map(function(u){
+  return '<tr><td><b>' + u.name + '</b></td><td class="hide-m" style="color:var(--muted)">' + u.contact + '</td>' +
+    '<td><span class="badge blue">' + u.role + '</span></td><td class="hide-m">' + u.orders + '</td>' +
+    '<td>' + (u.status === "Active" ? '<span class="badge green">Active</span>' : '<span class="badge amber">' + u.status + '</span>') + '</td>' +
+    '<td><button class="row-btn" data-toast="View profile, orders, block/unblock (mock)">Manage</button></td></tr>';
+}).join("");
+
+var VENUES = [
+  {name:"Coca-Cola Arena",city:"Dubai",cap:"17,000",map:"Seat map built · 4 zones",events:8,
+   address:"City Walk, Al Safa, Dubai",facilities:"Arena bowl · stage at north end · 2 entrances · parking at City Walk",
+   zones:[{name:"Zone 1 · Front floor",rows:"A–B",per:12,seats:2400,aisles:"Centre aisle after seat 6"},
+          {name:"Zone 2 · Lower bowl",rows:"C–E",per:12,seats:3600,aisles:"Centre aisle after seat 6"},
+          {name:"Zone 3 · Mid bowl",rows:"F–H",per:12,seats:4200,aisles:"Centre aisle after seat 6"},
+          {name:"Zone 4 · Upper bowl",rows:"I–L",per:12,seats:5600,aisles:"Centre aisle after seat 6"}]},
+  {name:"Etihad Arena",city:"Abu Dhabi (Yas Island)",cap:"18,000",map:"Seat map built · 4 zones",events:6,
+   address:"Yas Bay Waterfront, Yas Island, Abu Dhabi",facilities:"Arena bowl · stage at west end · Yas Bay parking",
+   zones:[{name:"Zone 1 · Front floor",rows:"A–B",per:12,seats:2400,aisles:"Centre aisle after seat 6"},
+          {name:"Zone 2 · Lower bowl",rows:"C–E",per:12,seats:3600,aisles:"Centre aisle after seat 6"},
+          {name:"Zone 3 · Mid bowl",rows:"F–H",per:12,seats:4200,aisles:"Centre aisle after seat 6"},
+          {name:"Zone 4 · Upper bowl",rows:"I–L",per:12,seats:5600,aisles:"Centre aisle after seat 6"}]},
+  {name:"Dubai Opera",city:"Dubai",cap:"2,000",map:"Seat map built · stalls + boxes",events:5,
+   address:"Sheikh Mohammed bin Rashid Blvd, Downtown Dubai",facilities:"Stalls, dress circle, boxes · orchestra pit",
+   zones:[{name:"Stalls front",rows:"A–B",per:12,seats:360,aisles:"Two side aisles"},
+          {name:"Stalls rear",rows:"C–E",per:12,seats:540,aisles:"Two side aisles"},
+          {name:"Dress circle",rows:"F–H",per:12,seats:2400,aisles:"Centre aisle after seat 6"},
+          {name:"Upper circle + boxes",rows:"I–L",per:12,seats:420,aisles:"Centre aisle after seat 6"}]},
+  {name:"Dubai International Stadium",city:"Dubai",cap:"25,000",map:"Stand map · general admission per stand",events:3,
+   address:"Dubai Sports City",facilities:"Four stands · free parking gates P1–P4 · no individual seat numbers sold",
+   zones:[{name:"North Stand",rows:"—",per:"GA",seats:6000,aisles:"Entry gates N1–N4"},
+          {name:"South Stand",rows:"—",per:"GA",seats:6000,aisles:"Entry gates S1–S4"},
+          {name:"East Stand",rows:"—",per:"GA",seats:5000,aisles:"Entry gates E1–E3"},
+          {name:"West Stand · premium",rows:"—",per:"GA",seats:3000,aisles:"Entry gates W1–W2"}]},
+  {name:"ADNEC Centre",city:"Abu Dhabi",cap:"6,000",map:"No seat map — general admission",events:4,
+   address:"Al Rawdah, Abu Dhabi",facilities:"Exhibition halls · delegate parking · open floor, no fixed seats",zones:null},
+  {name:"Al Majaz Waterfront",city:"Sharjah",cap:"3,500",map:"No seat map — open entry",events:2,
+   address:"Corniche Street, Sharjah",facilities:"Open-air waterfront · standing / picnic areas",zones:null},
+  {name:"Dubai Media City Amphitheatre",city:"Dubai",cap:"15,000",map:"No seat map — general admission",events:3,
+   address:"Al Sufouh, Dubai",facilities:"Open-air amphitheatre · two stages · GA lawn",zones:null},
+  {name:"Etihad Park",city:"Abu Dhabi (Yas Island)",cap:"25,000",map:"No seat map — general admission",events:2,
+   address:"Yas Island, Abu Dhabi",facilities:"Open-air park venue · GA standing · free general parking",zones:null}
+];
+function venueIndexFor(ev){
+  for (var i = 0; i < VENUES.length; i++)
+    if (ev.venue.indexOf(VENUES[i].name) !== -1) return i;
+  return 0;
+}
+function renderVenueRows(){
+  $("#venueRows").innerHTML = VENUES.map(function(v, i){
+    return '<tr><td><b>' + v.name + '</b></td><td class="hide-m">' + v.city + '</td><td>' + v.cap + '</td>' +
+      '<td class="hide-m" style="color:var(--muted)">' + v.map + '</td><td>' + v.events + '</td>' +
+      '<td style="white-space:nowrap"><button class="row-btn" data-open-venue="' + i + '"><b>Open ›</b></button> ' +
+      '<button class="row-btn" data-open-venue="' + i + '" data-open-tab="seatmap">Seat Map</button></td></tr>';
+  }).join("");
+}
+renderVenueRows();
+
+/* dashboard charts */
+(function(){
+  var sales = [210,260,240,320,410,520,610,380,340,430,560,720,690,540];
+  var max = Math.max.apply(null, sales);
+  $("#salesBars").innerHTML = sales.map(function(v, i){
+    var h = Math.round(v / max * 140), x = 16 + i * 38;
+    return '<rect x="' + x + '" y="' + (168 - h) + '" width="24" height="' + h + '" rx="5" fill="' +
+      (i >= 11 ? "var(--coral)" : "var(--accent)") + '" opacity="' + (i >= 11 ? 1 : 0.75) + '"/>' +
+      '<text x="' + (x + 12) + '" y="184" text-anchor="middle" font-size="9.5" fill="var(--muted)">' + (i + 1) + '</text>';
+  }).join("");
+  var cats = [["Concerts",38,"#5b3df5"],["Sports",22,"#0e9f6e"],["Festivals",16,"#ff6b35"],
+              ["Theatre",10,"#2563eb"],["Comedy",8,"#db2777"],["Business",6,"#ffb020"]];
+  $("#catBars").innerHTML = cats.map(function(c){
+    return '<div class="bar-row"><span>' + c[0] + '</span>' +
+      '<span class="bar-track"><span class="bar-fill" style="display:block;width:' + (c[1] / 38 * 100) + '%;background:' + c[2] + '"></span></span>' +
+      '<b>' + c[1] + '%</b></div>';
+  }).join("");
+})();
+
+/* check-in */
+var scanned = {}, checkedIn = 1284;
+$("#scanBtn").addEventListener("click", function(){
+  var code = $("#scanInput").value.trim().toUpperCase();
+  var box = $("#scanResult");
+  if (!code){ toast("Type a ticket code — try EG-88412."); return; }
+  if (scanned[code]){
+    box.innerHTML = '<span class="badge red" style="font-size:13px;padding:7px 14px">✕ Already scanned — do not admit. First scan ' + scanned[code] + '</span>';
+    return;
+  }
+  var known = ORDERS.filter(function(o){ return o.id === code && o.status === "Confirmed"; })[0];
+  if (known){
+    scanned[code] = "just now";
+    checkedIn++;
+    $("#checkedIn").textContent = checkedIn.toLocaleString();
+    $("#stillExpected").textContent = (2000 - checkedIn).toLocaleString();
+    box.innerHTML = '<span class="badge green" style="font-size:13px;padding:7px 14px">✓ Admit — ' +
+      known.name + ' · ' + known.event + ' · Seats ' + known.seats + '</span>';
+  } else {
+    box.innerHTML = '<span class="badge red" style="font-size:13px;padding:7px 14px">✕ Ticket not found or not valid for this event</span>';
+  }
+});
+
+
+/* ---------------- admin hierarchy: tickets per event, seat map per venue ---------------- */
+var admEventIdx = 0, admVenueIdx = 0, admAssignments = {};
+var ZONE_COLORS = ["#7c3aed", "#ff6b35", "#2563eb", "#0e9f6e"];
+var ROW_GROUPS = [["A","B"], ["C","D","E"], ["F","G","H"], ["I","J","K","L"]];
+
+function seatingPlain(ev){
+  return ev.seating === "ga" ? "General admission" : ev.seating === "mixed" ? "Mixed — reserved + GA" : "Reserved seating";
+}
+function eventTicketTypes(ae){
+  var ev = ae.ev, ratio = ae.total ? ae.sold / ae.total : 0;
+  var sale = ae.status === "Draft" ? "Not on sale yet" : "1 Dec 2026 → event day";
+  if (ev.seating === "ga"){
+    return [
+      {name:"Early Bird", color:"#0e9f6e", price:ev.from, share:.35, zone:"GA — standing, no seat",
+       perks:"Entry before 6 PM · standard entry", sale: ae.status === "Draft" ? sale : "1 Dec 2026 → 31 Dec 2026"},
+      {name:"Standard", color:"#2563eb", price:Math.round(ev.from * 1.4 / 5) * 5, share:.50, zone:"GA — standing, no seat",
+       perks:"Standard entry", sale:sale},
+      {name:"VIP Deck", color:"#ff6b35", price:Math.round(ev.from * 2.4 / 5) * 5, share:.15, zone:"GA — raised VIP deck, no seat",
+       perks:"Raised deck · lounge access · fast-track entry", sale:sale}
+    ].map(function(t){
+      t.total = Math.round(ae.total * t.share);
+      t.sold = Math.min(t.total, Math.round(t.total * ratio));
+      t.left = t.total - t.sold;
+      return t;
+    });
+  }
+  var venue = VENUES[venueIndexFor(ev)];
+  return TICKET_TYPES.map(function(t, i){
+    var total = Math.round(ae.total * [.10, .20, .35, .35][i]);
+    var sold = ae.idx === 0 ? total - t.left : Math.min(total, Math.round(total * ratio));
+    var gaArea = ev.seating === "mixed" && i >= 2;
+    return {
+      name:t.name, color:t.color,
+      price: ae.idx === 0 ? t.price : Math.round(t.price * ev.from / 199 / 5) * 5,
+      total:total, sold:sold, left:total - sold, perks:t.perks, sale:sale,
+      zone: gaArea ? "GA standing area (no seat)"
+                   : (venue.zones && venue.zones[i] ? venue.zones[i].name + " · rows " + venue.zones[i].rows : "Reserved zone")
+    };
+  });
+}
+function miniMapHTML(venue, colors, eventMode){
+  if (!venue.zones) return "";
+  if (venue.zones[0].per === "GA"){
+    return '<div class="mini-map"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' +
+      venue.zones.map(function(z, i){
+        return '<div style="border:2px solid ' + colors[i] + ';border-radius:13px;padding:16px 12px;text-align:center">' +
+          '<b style="color:' + colors[i] + '">' + z.name + '</b><br><span style="color:var(--muted);font-size:12.5px">' +
+          z.seats.toLocaleString() + ' GA places · ' + z.aisles + '</span></div>';
+      }).join("") + '</div><p class="sub" style="margin:11px 0 0;text-align:center">Stand map — general admission per stand, no individual seats</p></div>';
+  }
+  var blocked = {"A1":1,"A2":1,"A3":1,"A4":1,"B11":1,"B12":1,"C1":1,"C2":1,"I1":1,"I2":1,"J12":1,"K12":1};
+  var html = '<div class="mini-map"><div class="stage">STAGE</div>';
+  ROW_GROUPS.forEach(function(rows, zi){
+    rows.forEach(function(row, ri){
+      html += '<div class="mini-row"><span class="rl">' + row + '</span>';
+      for (var c = 1; c <= 12; c++){
+        if (c === 7) html += '<span style="width:14px" title="Aisle"></span>';
+        var id = row + c, cls = "mini-seat";
+        if (eventMode && blocked[id]) cls += " blocked";
+        else if (eventMode && (row.charCodeAt(0) * 7 + c * 3) % 5 === 0) cls += " soldm";
+        html += '<span class="' + cls + '" title="' + id + '" style="background:' + colors[zi] + '"></span>';
+      }
+      html += '<span class="rl">' + row + '</span></div>';
+    });
+  });
+  return html + '<p class="sub" style="margin:11px 0 0;text-align:center">Rows A–L · 12 seats per row shown · centre aisle after seat 6' +
+    (eventMode ? ' · hatched = blocked/held for this event · faded = sold' : ' · colours are venue zones, not ticket prices') + '</p></div>';
+}
+function switchDetailTabs(tabsEl, panelsPrefix, tab){
+  $$("button", tabsEl).forEach(function(b){
+    var key = b.dataset.evTab || b.dataset.vnTab;
+    b.classList.toggle("on", key === tab);
+    var panel = document.getElementById(panelsPrefix + key);
+    if (panel) panel.classList.toggle("on", key === tab);
+  });
+}
+$$("#evTabs button").forEach(function(b){
+  b.addEventListener("click", function(){ switchDetailTabs($("#evTabs"), "evp-", b.dataset.evTab); });
+});
+$$("#vnTabs button").forEach(function(b){
+  b.addEventListener("click", function(){ switchDetailTabs($("#vnTabs"), "vnp-", b.dataset.vnTab); });
+});
+
+function openAdminEvent(idx, tab){
+  admEventIdx = idx;
+  var ae = ADM_EVENTS[idx], ev = ae.ev, vi = venueIndexFor(ev), venue = VENUES[vi];
+  var types = eventTicketTypes(ae);
+  if (!admAssignments[idx]) admAssignments[idx] = types.map(function(t, i){ return i; });
+  $("#evCrumb").textContent = ev.title;
+  $("#evTitle").textContent = ev.title;
+  $("#evStatus").innerHTML = statusBadge(ae.status);
+  $("#evMeta").innerHTML = ev.date + " · " + ev.time + " (gates " + ev.gates + ") · " + ev.venue + ", " + ev.city +
+    " · " + seatingPlain(ev) + " · Organiser: " + ev.organiser;
+
+  /* Overview */
+  $("#evp-overview").innerHTML =
+    '<div class="stat-grid">' +
+      '<div class="stat"><span>Tickets sold (this event)</span><b>' + ae.sold.toLocaleString() + '</b><small>of ' + ae.total.toLocaleString() + ' on sale · ' + Math.round(ae.sold / ae.total * 100) + '%</small></div>' +
+      '<div class="stat"><span>Ticket types</span><b>' + types.length + '</b><small>Set in this event\'s Tickets tab</small></div>' +
+      '<div class="stat"><span>Seating model</span><b style="font-size:19px">' + seatingPlain(ev) + '</b><small>' + (ev.seating === "ga" ? "No seat map needed" : "Venue map + per-event zone assignment") + '</small></div>' +
+      '<div class="stat"><span>Venue</span><b style="font-size:19px">' + venue.name + '</b><small>' + venue.map + '</small></div>' +
+    '</div>' +
+    '<div class="two-col" style="grid-template-columns:1fr 1fr">' +
+      '<button class="link-card" data-ev-goto="tickets"><b>🎟 Tickets — for this event only ›</b>' +
+      '<span>Ticket types, prices, inventory, sale start/end and promo codes for ' + ev.title + '. Another event at the same venue has its own prices.</span></button>' +
+      '<button class="link-card" data-ev-goto="seating"><b>💺 Seating — for this event only ›</b>' +
+      '<span>' + (ev.seating === "ga" ? "General admission: inventory by ticket type, no seats to assign."
+        : "Which ticket type sells in each zone of " + venue.name + ", plus seats blocked/held for this show.") + '</span></button>' +
+    '</div>' +
+    '<div class="card"><h3>Event details</h3><p class="sub">Shown to customers on the event page (English + Arabic)</p>' +
+      '<div class="fact-grid">' +
+        '<div class="fact"><span>Date &amp; time</span><b>' + ev.date + ' · ' + ev.time + '</b></div>' +
+        '<div class="fact"><span>Venue</span><b>' + ev.address + '</b></div>' +
+        '<div class="fact"><span>Age limit</span><b>' + ev.age + '</b></div>' +
+        '<div class="fact"><span>Parking</span><b>' + ev.parking + '</b></div>' +
+      '</div><p class="sub" style="margin:13px 0 0"><b>Refund policy (organiser decides, per event):</b> ' + ev.refund + '</p>' +
+      '<div style="margin-top:13px;display:flex;gap:9px;flex-wrap:wrap">' +
+        '<button class="row-btn" data-open-venue="' + vi + '" data-open-tab="seatmap">Open venue seat map ›</button>' +
+        '<button class="row-btn" data-toast="Guest list export for this event (mock)">Export guest list</button>' +
+        '<button class="row-btn" data-toast="Customer preview of this event page (mock)">Preview as customer</button>' +
+      '</div></div>';
+
+  /* Tickets — per event */
+  var promos = [
+    {code: ev.initials.replace(/[^A-Z0-9]/gi, "") + "10", off:"10% off", applies:"This event — all ticket types", used: ae.idx === 0 ? 214 : 96, status: ae.status === "Draft" ? "Scheduled" : "Active"},
+    {code:"EARLYBIRD", off:"20% off", applies:"This event — early window only", used:486, status:"Ended"}
+  ];
+  $("#evp-tickets").innerHTML =
+    '<div class="admin-head" style="margin-bottom:10px"><h2 style="font-size:19px">Tickets for this event</h2>' +
+      '<button class="btn small" data-toast="New ticket type for ' + ev.title + ' — name, price per Gulf currency, quantity, sale window, perks (mock)">+ New ticket type</button>' +
+      '<p>These types, prices, quantities and sale windows belong to <b>' + ev.title + '</b> only. ' +
+      'Base price in AED with per-currency prices for SAR / QAR / KWD / BHD / OMR; the customer is charged in the currency they chose.</p></div>' +
+    '<div class="card" style="padding:6px 14px"><table class="tbl"><thead><tr><th>Ticket type</th><th>Price</th>' +
+      '<th>Sold / total</th><th class="hide-m">Sale window</th><th class="hide-m">Perks</th><th></th></tr></thead><tbody>' +
+      types.map(function(t){
+        return '<tr><td><span class="dot" style="background:' + t.color + ';display:inline-block;vertical-align:-1px;margin-right:7px"></span><b>' + t.name + '</b>' +
+          '<br><span style="color:var(--muted);font-size:12px">' + t.zone + '</span></td>' +
+          '<td><b>' + aed(t.price) + '</b></td>' +
+          '<td>' + t.sold.toLocaleString() + " / " + t.total.toLocaleString() +
+            '<br><span style="color:' + (t.left <= 50 ? "var(--coral)" : "var(--green)") + ';font-size:12px;font-weight:700">' + t.left.toLocaleString() + ' left</span></td>' +
+          '<td class="hide-m" style="color:var(--muted)">' + t.sale + '</td>' +
+          '<td class="hide-m" style="color:var(--muted)">' + t.perks + '</td>' +
+          '<td><button class="row-btn" data-toast="Edit ' + t.name + ' for this event — price, quantity, sale window, perks (mock)">Edit</button></td></tr>';
+      }).join("") + '</tbody></table></div>' +
+    '<div class="card"><h3>Promo codes — this event</h3><p class="sub">Discounts for ' + ev.title + ', applied at checkout</p>' +
+      '<table class="tbl"><thead><tr><th>Code</th><th>Discount</th><th class="hide-m">Applies to</th><th>Used</th><th>Status</th></tr></thead><tbody>' +
+      promos.map(function(pr){
+        return '<tr><td><b>' + pr.code + '</b></td><td>' + pr.off + '</td><td class="hide-m">' + pr.applies + '</td><td>' + pr.used + '</td><td>' +
+          (pr.status === "Active" ? '<span class="badge green">Active</span>' : pr.status === "Scheduled" ? '<span class="badge blue">Scheduled</span>' : '<span class="badge grey">Ended</span>') + '</td></tr>';
+      }).join("") + '</tbody></table>' +
+      '<div style="margin-top:13px"><button class="btn ghost small" data-toast="Promo code form for this event (mock)">+ Create promo code for this event</button></div>' +
+      '<p class="sub" style="margin:14px 0 0">Platform-wide promos (optional, managed separately): <b>WELCOME10</b> — 10% off all events · <b>STUDENT15</b> — Theatre &amp; Comedy. Event promos above are the primary ones.</p></div>';
+
+  renderEventSeating(ae, types, vi);
+
+  /* Orders — this event */
+  var evOrders = ORDERS.filter(function(o){ return ev.title.indexOf(o.event) !== -1; });
+  $("#evp-orders").innerHTML =
+    '<div class="card" style="padding:6px 14px"><h3 style="padding-top:12px">Orders for this event</h3>' +
+    '<p class="sub">Refunds follow this event\'s organiser policy. Cross-event search is under Bookings &amp; orders.</p>' +
+    (evOrders.length
+      ? '<table class="tbl"><thead><tr><th>Order</th><th>Customer</th><th class="hide-m">Seats</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody>' +
+        evOrders.map(function(o){
+          var oi = ORDERS.indexOf(o);
+          return '<tr><td><b>' + o.id + '</b></td><td>' + o.name + '<br><span style="color:var(--muted);font-size:12px">' + o.email + '</span></td>' +
+            '<td class="hide-m">' + o.seats + '</td><td>' + aed(o.amt) + '</td><td>' + statusBadge(o.status) + '</td>' +
+            '<td style="white-space:nowrap">' + (o.status === "Confirmed"
+              ? '<button class="row-btn" data-ev-resend="' + oi + '">Resend ticket</button> <button class="row-btn danger" data-ev-refund="' + oi + '">Refund</button>'
+              : '<button class="row-btn" data-toast="Order timeline and payment log (mock)">History</button>') + '</td></tr>';
+        }).join("") + '</tbody></table>'
+      : '<p style="color:var(--muted);font-size:13.5px;padding-bottom:12px">No sample orders for this event yet — orders appear here as customers buy.</p>') +
+    '</div>';
+
+  /* Check-in — this event */
+  var checked = ae.idx === 0 ? checkedIn : 0;
+  $("#evp-checkin").innerHTML =
+    '<div class="two-col"><div class="card"><h3>Gate check-in — this event</h3>' +
+    '<p class="sub">Gate staff scan the QR on the customer\'s ticket; one scan admits, a second is rejected.</p>' +
+    '<div class="stat-grid" style="grid-template-columns:1fr 1fr;margin:0">' +
+      '<div class="stat"><span>Checked in</span><b>' + checked.toLocaleString() + '</b><small>of ' + ae.sold.toLocaleString() + ' tickets sold</small></div>' +
+      '<div class="stat"><span>Still expected</span><b>' + Math.max(0, ae.sold - checked).toLocaleString() + '</b><small>Gates ' + ev.gates + '</small></div>' +
+    '</div><div style="margin-top:14px"><button class="btn small" data-adm-go="checkin">Open QR scanner ›</button></div></div>' +
+    '<div class="card"><h3>Gate setup</h3><p class="sub">Per event</p>' +
+    '<ul style="margin:0;padding-left:18px;color:var(--muted);font-size:13.5px;line-height:1.7">' +
+    '<li>Entrances: main gate' + (ev.seating === "ga" ? "" : " + fast-track lane for Platinum/VIP") + '</li>' +
+    '<li>Offline mode if venue Wi-Fi drops; manual name search for dead batteries</li>' +
+    '<li>Duplicate-scan warning shows the first scan time</li></ul></div></div>';
+
+  $$("[data-ev-goto]").forEach(function(b){
+    b.addEventListener("click", function(){ switchDetailTabs($("#evTabs"), "evp-", b.dataset.evGoto); });
+  });
+  $$("[data-ev-refund]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var o = ORDERS[+b.dataset.evRefund];
+      o.status = "Refunded"; renderOrders(); openAdminEvent(admEventIdx, "orders");
+      toast("Order " + o.id + " refunded per this event's organiser policy; customer notified by email + WhatsApp (mock).");
+    });
+  });
+  $$("[data-ev-resend]").forEach(function(b){
+    b.addEventListener("click", function(){
+      toast("Ticket resent to " + ORDERS[+b.dataset.evResend].email + " and on WhatsApp (mock).");
+    });
+  });
+  bindToasts($("#adm-event-detail"));
+  switchDetailTabs($("#evTabs"), "evp-", tab || "overview");
+  showAdmin("event-detail");
+}
+
+function renderEventSeating(ae, types, vi){
+  var ev = ae.ev, venue = VENUES[vi], assign = admAssignments[ae.idx];
+  if (ev.seating === "ga" || !venue.zones){
+    $("#evp-seating").innerHTML =
+      '<div class="card"><h3>Seating for this event — general admission</h3>' +
+      '<p class="sub">' + ev.title + ' at ' + venue.name + ' sells by quantity only: no seat map, no zone assignment. ' +
+      (venue.zones ? "The venue does have a seat-map template, but this event is set to GA — the same venue can run reserved for another event."
+                   : venue.name + " has no seat-map template (open venue), so every event here is GA.") + '</p>' +
+      '<table class="tbl"><thead><tr><th>Ticket type</th><th>Capacity</th><th>Sold</th><th>Available</th></tr></thead><tbody>' +
+      types.map(function(t){
+        return '<tr><td><span class="dot" style="background:' + t.color + ';display:inline-block;vertical-align:-1px;margin-right:7px"></span><b>' + t.name + '</b></td>' +
+          '<td>' + t.total.toLocaleString() + '</td><td>' + t.sold.toLocaleString() + '</td><td><b>' + t.left.toLocaleString() + '</b></td></tr>';
+      }).join("") + '</tbody></table>' +
+      '<div style="margin-top:13px"><button class="row-btn" data-open-venue="' + vi + '" data-open-tab="seatmap">Open ' + venue.name + ' in Venues ›</button></div></div>';
+    bindToasts($("#evp-seating"));
+    return;
+  }
+  var blockedCounts = [12, 4, 0, 8];
+  var colors = venue.zones.map(function(z, zi){ return types[assign[zi]].color; });
+  $("#evp-seating").innerHTML =
+    '<div class="hierarchy">' +
+      '<div><b>Layout comes from the venue:</b> ' + venue.name + ' seat map (zones, rows A–L, aisles, stage) — edited under ' +
+        '<b>Venues → ' + venue.name + ' → Seat Map</b>.</div>' +
+      '<div><b>Assignment is per event:</b> which ticket type sells in each zone, and which seats are blocked/held, ' +
+        'is set here for <b>' + ev.title + '</b> only.</div>' +
+    '</div>' +
+    '<div><div class="card"><h3>' + venue.name + ' seat map — as sold for this event</h3>' +
+      '<p class="sub">Zone colours follow the ticket type assigned below</p>' +
+      miniMapHTML(venue, colors, true) +
+      '<div style="margin-top:12px"><button class="row-btn" data-open-venue="' + vi + '" data-open-tab="seatmap">View / edit venue layout ›</button></div></div>' +
+    '<div><div class="card" style="padding:6px 14px"><h3 style="padding-top:12px">Zone → ticket type (this event)</h3>' +
+      '<p class="sub">Change an assignment and the map recolours — the venue layout itself does not change</p>' +
+      '<table class="tbl"><thead><tr><th>Venue zone</th><th>Ticket type</th><th class="hide-m">On sale</th><th>Sold</th><th class="hide-m">Blocked</th><th>Available</th></tr></thead><tbody>' +
+      venue.zones.map(function(z, zi){
+        var t = types[assign[zi]];
+        var gaArea = ev.seating === "mixed" && assign[zi] >= 2;
+        var blocked = gaArea ? 0 : blockedCounts[zi];
+        return '<tr><td><b>' + z.name + '</b><br><span style="color:var(--muted);font-size:12px">' +
+          (z.per === "GA" ? z.aisles : "Rows " + z.rows) + (gaArea ? " · sold as GA standing for this event" : "") + '</span></td>' +
+          '<td><select class="zone-select" data-zone-assign="' + zi + '" aria-label="Ticket type for ' + z.name + '">' +
+            types.map(function(tt, ti){
+              return '<option value="' + ti + '"' + (ti === assign[zi] ? " selected" : "") + '>' + tt.name + ' · ' + aed(tt.price) + '</option>';
+            }).join("") + '</select></td>' +
+          '<td class="hide-m">' + t.total.toLocaleString() + '</td><td>' + t.sold.toLocaleString() + '</td>' +
+          '<td class="hide-m">' + blocked + '</td><td><b>' + Math.max(0, t.left - blocked).toLocaleString() + '</b></td></tr>';
+      }).join("") + '</tbody></table></div>' +
+    '<div class="card"><h3>Blocked / held seats — this event</h3>' +
+      '<p class="sub">Production, house seats and sponsor holds. Blocked seats never appear for sale and are released back to the venue map after the show.</p>' +
+      '<table class="tbl"><thead><tr><th>Seats</th><th>Reason</th><th></th></tr></thead><tbody>' +
+      '<tr><td><b>A1–A4</b></td><td>Camera platform</td><td><button class="row-btn" data-toast="Release A1–A4 back on sale for this event (mock)">Release</button></td></tr>' +
+      '<tr><td><b>B11–B12, C1–C2</b></td><td>House seats</td><td><button class="row-btn" data-toast="Release house seats (mock)">Release</button></td></tr>' +
+      '<tr><td><b>I1–I2, J12, K12</b></td><td>Sponsor hold</td><td><button class="row-btn" data-toast="Release sponsor hold (mock)">Release</button></td></tr>' +
+      '</tbody></table>' +
+      '<div style="margin-top:13px"><button class="btn ghost small" data-toast="Tap seats on the map to block/hold them for this event (mock)">+ Block / hold seats</button></div>' +
+    '</div></div></div>';
+  $$("[data-zone-assign]").forEach(function(sel){
+    sel.addEventListener("change", function(){
+      admAssignments[ae.idx][+sel.dataset.zoneAssign] = +sel.value;
+      renderEventSeating(ae, types, vi);
+      toast(venue.zones[+sel.dataset.zoneAssign].name + " now sells as " + types[+sel.value].name +
+            " for this event only — the " + venue.name + " layout is unchanged.");
+    });
+  });
+  bindToasts($("#evp-seating"));
+}
+
+function openAdminVenue(idx, tab){
+  admVenueIdx = idx;
+  var v = VENUES[idx];
+  $("#vnCrumb").textContent = v.name;
+  $("#vnTitle").textContent = v.name;
+  $("#vnMeta").textContent = v.city + " · Capacity " + v.cap + " · " + v.map + " · " + v.events + " events (sample)";
+
+  $("#vnp-details").innerHTML =
+    '<div class="card"><h3>Venue details</h3><p class="sub">Address and facilities shown on every event page held here</p>' +
+    '<div class="fact-grid">' +
+      '<div class="fact"><span>Address</span><b>' + v.address + '</b></div>' +
+      '<div class="fact"><span>City</span><b>' + v.city + '</b></div>' +
+      '<div class="fact"><span>Capacity</span><b>' + v.cap + '</b></div>' +
+      '<div class="fact"><span>Seat map</span><b>' + v.map + '</b></div>' +
+    '</div><p class="sub" style="margin:13px 0 0"><b>Facilities:</b> ' + v.facilities + '</p>' +
+    '<div style="margin-top:13px;display:flex;gap:9px;flex-wrap:wrap">' +
+      '<button class="row-btn" data-toast="Drop a pin on the venue map (mock)">Set location pin…</button>' +
+      '<button class="row-btn" data-toast="Upload venue photos (mock)">Upload photos…</button></div></div>';
+
+  if (!v.zones){
+    $("#vnp-seatmap").innerHTML =
+      '<div class="card"><h3>Seat Map — ' + v.name + '</h3>' +
+      '<p class="sub">This is an open venue with <b>no seat-map template</b>: events here run general admission and sell by quantity. ' +
+      'If fixed seating is ever installed, build the layout once here and every future event at ' + v.name + ' can use it.</p>' +
+      '<div class="empty">No zones, rows or seats defined for this venue.<br><br>' +
+      '<button class="btn ghost small" data-toast="Seat-map builder: draw zones, rows, seats and aisles for this venue (mock)">+ Build seat-map template</button></div>' +
+      '<p class="sub" style="margin:13px 0 0">GA capacity for events here: <b>' + v.cap + '</b>. Ticket types and prices are set per event, never on the venue.</p></div>';
+  } else {
+    $("#vnp-seatmap").innerHTML =
+      '<div class="admin-head" style="margin-bottom:10px"><h2 style="font-size:19px">Seat Map — ' + v.name + ' (layout template)</h2>' +
+        '<button class="btn small ghost" data-toast="Add a zone/section to this venue layout (mock)">+ Add zone</button>' +
+        '<p>The physical layout of this venue, built once and reused by every event held here. ' +
+        '<b>No ticket prices live here</b> — each event assigns its own ticket types to these zones under ' +
+        '<b>Events → [Event] → Seating</b>, and blocks seats for its own show there.</p></div>' +
+      '<div><div class="card"><h3>Layout editor</h3>' +
+        '<p class="sub">Stage, zones, rows, seats and aisles — drag to adjust in the real builder</p>' +
+        miniMapHTML(v, ZONE_COLORS, false) +
+        '<div style="margin-top:12px;display:flex;gap:9px;flex-wrap:wrap">' +
+          '<button class="row-btn" data-toast="Add a row to the selected zone (mock)">+ Add row</button>' +
+          '<button class="row-btn" data-toast="Mark seats as permanently unavailable — broken seat, obstructed view (mock)">Mark seats unavailable</button>' +
+          '<button class="row-btn" data-toast="Customer preview of this venue map (mock)">Preview as customer</button></div></div>' +
+      '<div class="card" style="padding:6px 14px"><h3 style="padding-top:12px">Zones / sections</h3>' +
+        '<p class="sub">Reusable across all events at this venue</p>' +
+        '<table class="tbl"><thead><tr><th>Zone / section</th><th class="hide-m">Rows</th><th class="hide-m">Seats / row</th><th>Total seats</th><th class="hide-m">Aisles / entry</th><th></th></tr></thead><tbody>' +
+        v.zones.map(function(z, zi){
+          return '<tr><td><span class="dot" style="background:' + ZONE_COLORS[zi] + ';display:inline-block;vertical-align:-1px;margin-right:7px"></span><b>' + z.name + '</b></td>' +
+            '<td class="hide-m">' + z.rows + '</td><td class="hide-m">' + z.per + '</td><td>' + z.seats.toLocaleString() + '</td>' +
+            '<td class="hide-m" style="color:var(--muted)">' + z.aisles + '</td>' +
+            '<td><button class="row-btn" data-toast="Edit ' + z.name + ' — rows, seats, aisle position (mock)">Edit</button></td></tr>';
+        }).join("") + '</tbody></table>' +
+        '<p class="sub" style="margin:12px 0">Editing this layout affects future events at ' + v.name + '; events already on sale keep the layout they were published with.</p></div></div>';
+  }
+
+  var atVenue = ADM_EVENTS.filter(function(ae){ return venueIndexFor(ae.ev) === idx; });
+  $("#vnp-events").innerHTML =
+    '<div class="card" style="padding:6px 14px"><h3 style="padding-top:12px">Events at ' + v.name + '</h3>' +
+    '<p class="sub">Each event brings its own tickets and zone assignment to this venue\'s map</p>' +
+    (atVenue.length
+      ? '<table class="tbl"><thead><tr><th>Event</th><th class="hide-m">Date</th><th class="hide-m">Seating</th><th>Sold</th><th>Status</th><th></th></tr></thead><tbody>' +
+        atVenue.map(function(ae){
+          return '<tr><td><b>' + ae.title + '</b></td><td class="hide-m">' + ae.date + '</td>' +
+            '<td class="hide-m">' + seatingPlain(ae.ev) + '</td>' +
+            '<td>' + ae.sold.toLocaleString() + " / " + ae.total.toLocaleString() + '</td><td>' + statusBadge(ae.status) + '</td>' +
+            '<td style="white-space:nowrap"><button class="row-btn" data-open-event="' + ae.idx + '"><b>Open ›</b></button> ' +
+            '<button class="row-btn" data-open-event="' + ae.idx + '" data-open-tab="tickets">Tickets</button> ' +
+            '<button class="row-btn" data-open-event="' + ae.idx + '" data-open-tab="seating">Seating</button></td></tr>';
+        }).join("") + '</tbody></table>'
+      : '<p style="color:var(--muted);font-size:13.5px;padding-bottom:12px">No upcoming sample events at this venue.</p>') +
+    '</div>';
+
+  bindToasts($("#adm-venue-detail"));
+  switchDetailTabs($("#vnTabs"), "vnp-", tab || "seatmap");
+  showAdmin("venue-detail");
+}
+
+/* ---------------- flow map ---------------- */
+var FLOW_C = [
+  ["Discover","Desktop web + mobile app, EN/AR, Gulf currencies"],
+  ["Event page","Details, map, line-up, ticket types, refund policy"],
+  ["Ticket type","Type + quantity → price band fixed"],
+  ["Seats or GA","Reserved: exact seats, 10-min hold. GA: skip map"],
+  ["Checkout","Email + WhatsApp, promo, fees, gateway TBD"],
+  ["E-ticket","QR by email + app + WhatsApp, wallet"],
+  ["At the gate","QR scanned once, entry recorded"]
+];
+var FLOW_A = [
+  ["Venues → Seat Map","Per venue, once: zones, rows, seats, aisles, stage — reusable template"],
+  ["Admin creates event","At a venue · EN + AR content, seating model, organiser refund policy"],
+  ["Event → Tickets","Per event: types, Gulf prices, inventory, sale windows, promo codes"],
+  ["Event → Seating","Per event: assign ticket types to the venue zones, block/hold seats"],
+  ["Publish","Live on desktop + mobile, both languages"],
+  ["Sell & support","Event orders, policy-based refunds, resend"],
+  ["Gate check-in","Scan QR per event, live attendance count"],
+  ["Payout","Commission deducted, organiser paid"]
+];
+function flowHTML(steps){
+  return steps.map(function(s, i){
+    return '<div class="flow-box"><span class="fn">STEP ' + (i + 1) + '</span><b>' + s[0] + '</b><span>' + s[1] + '</span></div>' +
+      (i < steps.length - 1 ? '<div class="flow-arrow">→</div>' : "");
+  }).join("");
+}
+$("#flowCustomer").innerHTML = flowHTML(FLOW_C);
+$("#flowAdmin").innerHTML = flowHTML(FLOW_A);
+
+/* ---------------- preview controls: desktop/mobile, language, currency ---------------- */
+var EN_TEXT = {};
+$$("[data-i18n]").forEach(function(el){ EN_TEXT[el.dataset.i18n] = el.textContent; });
+function refreshCustomer(){
+  renderHome(); renderDetail(); renderTickets(); renderSeats();
+  renderCheckout(); renderMyTickets(ticketSeg);
+  if (state.lastOrder){
+    $("#confirmTicket").innerHTML = eTicketHTML(state.lastOrder);
+    $("#confirmSub").textContent = LANG === "ar"
+      ? "الطلب " + state.lastOrder.code + " · أُرسلت التذكرة إلى بريدك وواتساب، وحُفظت في التطبيق."
+      : "Order " + state.lastOrder.code + " · ticket sent to " + ($("#ckEmail").value || "your email") +
+        ", saved in the app, and sent on WhatsApp to " + ($("#ckPhone").value || "your mobile") + ".";
+  }
+}
+function applyLang(){
+  $$("[data-i18n]").forEach(function(el){
+    el.textContent = LANG === "ar" && AR[el.dataset.i18n] ? AR[el.dataset.i18n] : EN_TEXT[el.dataset.i18n];
+  });
+  $$("[data-i18n-ph]").forEach(function(el){
+    el.placeholder = LANG === "ar" && AR[el.dataset.i18nPh] ? AR[el.dataset.i18nPh]
+      : "Search events, artists, venues…";
+  });
+  var dir = LANG === "ar" ? "rtl" : "ltr";
+  $(".phone-screen").setAttribute("dir", dir);
+  $(".phone-screen").setAttribute("lang", LANG);
+  refreshCustomer();
+}
+$$("#modeToggle button").forEach(function(b){
+  b.addEventListener("click", function(){
+    var desktop = b.dataset.mode === "desktop";
+    $("#view-customer").classList.toggle("desktop", desktop);
+    $$("#modeToggle button").forEach(function(x){
+      x.classList.toggle("on", x === b);
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
+    $("#custCaption").innerHTML = desktop
+      ? "Desktop web — wide event grid, two-column event page with sticky booking panel, seat map with side summary, two-column checkout. Switch to Mobile app above to see the same flow in a phone frame. Tap any event, then <b>Book now</b>."
+      : "Mobile app — tap any event, then <b>Book now</b>, and walk the full journey: ticket type → seats (reserved events) → checkout → e-ticket. Switch to Desktop web above for the full-width layouts.";
+  });
+});
+$$("#langToggle button").forEach(function(b){
+  b.addEventListener("click", function(){
+    LANG = b.dataset.lang;
+    $$("#langToggle button").forEach(function(x){
+      x.classList.toggle("on", x === b);
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
+    applyLang();
+    toast(LANG === "ar" ? "العربية — layout mirrored to RTL. Event content is entered in both languages by the admin."
+                        : "English — layout back to LTR.");
+  });
+});
+$("#currencySelect").addEventListener("change", function(){
+  CURRENCY = this.value;
+  refreshCustomer();
+  toast("Prices now in " + CURRENCY + " (sample FX rate; final per-currency prices set in admin).");
+});
+
+/* ---------------- init ---------------- */
+renderHome();
+renderDetail();
+renderTickets();
+renderSeats();
+renderMyTickets("upcoming");
+renderAdmEvents();
+renderOrders();
+bindToasts(document);
+renderSteps();
+</script>
+</body>
+</html>
